@@ -83,3 +83,54 @@ export const latestResponseActionsAboveUpdate = defineFixture({
     </div>
   )
 })
+
+export const turnUsage = defineFixture({
+  width: 580,
+  render: () => (
+    <div className="flex h-[420px] flex-col">
+      <NativeChatMessageList
+        session={sessionOf([
+          text('first', 'user', 'How long did the build take?'),
+          text('reply', 'assistant', 'The build took 18 seconds.'),
+          text('second', 'user', 'Did the tests pass?'),
+          text('reply2', 'assistant', 'All 42 tests passed.')
+        ])}
+        isWorking={false}
+        expandSignal={false}
+        settledTurns={
+          new Map([
+            [
+              'first',
+              {
+                startedAt: STARTED_AT,
+                workedSeconds: 8,
+                elapsedMs: 8250,
+                turnTokens: { totalTokens: 12345, outputTokens: 234, cachedTokens: 9000 }
+              }
+            ],
+            [
+              'second',
+              {
+                startedAt: STARTED_AT,
+                workedSeconds: 1,
+                elapsedMs: 1000,
+                turnTokens: {
+                  totalTokens: 17849,
+                  outputTokens: 35,
+                  cachedTokens: 1024,
+                  model: 'qianwen/deepseek-v4.1-flash-1017'
+                }
+              }
+            ]
+          ])
+        }
+      />
+    </div>
+  )
+})
+
+export const turnUsageOpen = defineFixture({
+  ...turnUsage,
+  interact: (frame) =>
+    frame.querySelectorAll<HTMLButtonElement>('[data-native-chat-turn-usage]')[1]?.click()
+})

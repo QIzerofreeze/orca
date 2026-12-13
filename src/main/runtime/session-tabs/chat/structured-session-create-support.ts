@@ -25,7 +25,7 @@ import { hasPersistedStructuredAgentSessionStore as hasPersistedStructuredAgentS
 import { ensureStructuredAgentSessionHostUnlessRefused } from '../../agent-session/installation/structured-agent-session-host-refusal'
 import { ensureStructuredAgentSessionHostAfterStartupOpen } from '../../agent-session/installation/structured-agent-session-runtime'
 import { getProfileUserDataPath } from '../../../orca-profiles/profile-storage-paths'
-import { isFloatingWorkspaceSelector } from '../../../../shared/workspace/identity/floating-workspace-worktree'
+import { floatingChatFolder } from '../../repositories/projectless-chat-directory'
 import { folderIdOfSelector } from '../../../../shared/workspace/identity/workspace-scope'
 import {
   isLocalBotHomeDirectory,
@@ -115,11 +115,12 @@ export abstract class OrcaRuntimeWithGetStructuredAgentSessionCreateSupport exte
       ? lookupFolderWorkspace(this.requireStore(), botFolderId)
       : undefined
     const botHomeFolder = botFolder && !botFolder.connectionId ? botFolder.folderPath : undefined
-    const hostLaunchDirectory = isFloatingWorkspaceSelector(input.worktree)
-      ? (await this.resolveRuntimeFileTarget(input.worktree)).worktree.path
-      : isLocalBotHomeDirectory(botHomeFolder)
-        ? botHomeFolder
-        : undefined
+    const hostLaunchDirectory =
+      (await floatingChatFolder(
+        input,
+        this.requireStore(),
+        async () => (await this.resolveRuntimeFileTarget(input.worktree)).worktree.path
+      )) ?? (isLocalBotHomeDirectory(botHomeFolder) ? botHomeFolder : undefined)
     // A fork runs where its source runs, and an adopted conversation where it was saved.
     const resolved = input.forkFrom
       ? await resolveStructuredAgentSessionForkIntent({

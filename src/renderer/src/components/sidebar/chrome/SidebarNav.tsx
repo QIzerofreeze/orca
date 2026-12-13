@@ -1,3 +1,4 @@
+import { ProjectlessChatButton } from './ProjectlessChatButton'
 import React from 'react'
 import { BookOpen, CalendarClock, EyeOff, Files, Search, Smartphone } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -100,7 +101,7 @@ const SidebarNav = React.memo(function SidebarNav() {
 
   return (
     <div
-      className="flex flex-col gap-0.5 px-2 pt-2 pb-1"
+      className="flex shrink-0 flex-col gap-0.5 px-2 pt-2 pb-1"
       data-contextual-tour-target="sidebar-navigation"
     >
       <button
@@ -136,6 +137,7 @@ const SidebarNav = React.memo(function SidebarNav() {
           ))}
         </span>
       </button>
+      <ProjectlessChatButton />
       <SetupGuideSidebarEntry />
       {appRailVisible ? null : (
         <React.Suspense fallback={null}>

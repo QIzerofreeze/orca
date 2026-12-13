@@ -1,3 +1,4 @@
+import { hasLocalUsageDashboard } from '../../stats/stats-search'
 import { StatsPane } from '../../stats/StatsPane'
 import { AppearancePane } from '../appearance/AppearancePane'
 import { ChatSettingsSection } from '../chat/ChatSettingsSection'
@@ -180,10 +181,17 @@ export function renderStatsSettingsSection(
     <SettingsSection
       id="stats"
       title={t('auto.components.settings.Settings.084f34826d', 'Stats & usage')}
-      description={t(
-        'auto.components.settings.Settings.8acf3f22e0',
-        'Orca stats plus Claude, Codex, OpenCode, Muse token analytics and Grok subscription usage.'
-      )}
+      description={
+        hostTarget.kind === 'local' && hasLocalUsageDashboard()
+          ? t(
+              'forkUsage.description',
+              'Explore token usage, cache activity and estimated costs by provider, model and time.'
+            )
+          : t(
+              'auto.components.settings.Settings.8acf3f22e0',
+              'Orca stats plus Claude, Codex, OpenCode, Muse token analytics and Grok subscription usage.'
+            )
+      }
       searchEntries={navigation.getSectionSearchEntries('stats')}
     >
       {!view.isSectionMounted('stats') ? null : !model.settingsHostScope.available ? (

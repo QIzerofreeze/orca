@@ -37,6 +37,12 @@ import {
   hasAiVaultSearchHitPath
 } from '../search/ai-vault-search-session'
 import { useTranslate } from '@/i18n/use-translate'
+import { isProjectlessChatId } from '../../../../../../shared/agent-session/identity/projectless-chat'
+import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../../shared/workspace/identity/floating-workspace-id'
+import {
+  setProjectlessChatArchived,
+  useProjectlessChatArchived
+} from '@/components/sidebar/chrome/projectless-chat-history'
 
 export type AiVaultListRow =
   | { type: 'group'; group: AiVaultSessionGroup }
@@ -132,6 +138,13 @@ export const AiVaultVirtualRow = memo(function AiVaultVirtualRow({
   onPickSession
 }: AiVaultVirtualRowProps): React.JSX.Element | null {
   const t = useTranslate()
+  const projectlessSessionId =
+    row?.type === 'session' &&
+    row.session.structuredSession &&
+    isProjectlessChatId(row.session.structuredSession.sessionId)
+      ? row.session.structuredSession.sessionId
+      : null
+  const projectlessArchived = useProjectlessChatArchived(projectlessSessionId)
   if (!row) {
     return null
   }
@@ -198,12 +211,33 @@ export const AiVaultVirtualRow = memo(function AiVaultVirtualRow({
     ? buildResumeStartup(row.session, resumeState?.worktreeId)
     : { command: '' }
   const visibleResumeActions =
-    searchResumeAllowed && resumeActions
-      ? resumeActions
-      : {
-          worktree: { worktreeId: null, disabled: true },
-          newTab: { worktreeId: null, disabled: true }
-        }
+    projectlessSessionId !== null
+      ? projectlessArchived
+        ? {
+            worktree: { worktreeId: null, disabled: true },
+            newTab: { worktreeId: FLOATING_TERMINAL_WORKTREE_ID, disabled: false }
+          }
+        : {
+            worktree: { worktreeId: null, disabled: true },
+            newTab: { worktreeId: null, disabled: true }
+          }
+      : searchResumeAllowed && resumeActions
+        ? resumeActions
+        : {
+            worktree: { worktreeId: null, disabled: true },
+            newTab: { worktreeId: null, disabled: true }
+          }
+  const effectiveResumeHidden =
+    projectlessSessionId !== null ? !projectlessArchived : structuredSessionOpen
+  const effectiveResumeDisabled =
+    projectlessSessionId !== null ? !projectlessArchived : resumeDisabled
+  const effectiveResumeLabel =
+    projectlessSessionId !== null ? t('projectlessChat.restore', 'Restore chat') : resumeLabel
+  const restoreProjectless = (): void => {
+    if (projectlessSessionId) {
+      setProjectlessChatArchived(projectlessSessionId, false)
+    }
+  }
 
   return (
     <div
@@ -238,8 +272,8 @@ export const AiVaultVirtualRow = memo(function AiVaultVirtualRow({
           worktreeInfo={worktreeInfo}
           vaultScope={vaultScope}
           detailsExpanded={detailsExpanded}
-          resumeDisabled={resumeDisabled}
-          resumeLabel={resumeLabel}
+          resumeDisabled={effectiveResumeDisabled}
+          resumeLabel={effectiveResumeLabel}
           resumeActions={visibleResumeActions}
           onToggleDetails={() => {
             onSelect?.(index)
@@ -257,11 +291,15 @@ export const AiVaultVirtualRow = memo(function AiVaultVirtualRow({
           onJumpToOriginalPane={
             canJumpToOriginalPane ? () => onJumpToOriginalPane(row.session) : undefined
           }
-          resumeHidden={structuredSessionOpen}
+          resumeHidden={effectiveResumeHidden}
           showJumpToWorktree={showJumpToWorktree}
           onJumpToWorktree={worktreeJumpId ? () => onJumpToWorktree(worktreeJumpId) : undefined}
           subagentResume={{ getState: getSessionResumeState, onResume }}
           onResume={() => {
+            if (projectlessSessionId !== null) {
+              restoreProjectless()
+              return
+            }
             if (resumeWorktreeId) {
               onResume(row.session, resumeWorktreeId)
             }
@@ -272,21 +310,29 @@ export const AiVaultVirtualRow = memo(function AiVaultVirtualRow({
               : undefined
           }
           onResumeInNewChat={
-            resumeInNewChatWorkspaceId
+            projectlessSessionId === null && resumeInNewChatWorkspaceId
               ? () => onResumeInNewChat(row.session, resumeInNewChatWorkspaceId)
               : undefined
           }
           onResumeInNewCli={
-            resumeInNewCliWorktreeId
+            projectlessSessionId === null && resumeInNewCliWorktreeId
               ? () => onResumeInNewCli(row.session, resumeInNewCliWorktreeId)
               : undefined
           }
           onResumeInWorktree={() => {
+            if (projectlessSessionId !== null) {
+              restoreProjectless()
+              return
+            }
             if (searchResumeAllowed && resumeActions?.worktree.worktreeId) {
               onResume(row.session, resumeActions.worktree.worktreeId)
             }
           }}
           onResumeInNewTab={() => {
+            if (projectlessSessionId !== null) {
+              restoreProjectless()
+              return
+            }
             if (searchResumeAllowed && resumeActions?.newTab.worktreeId) {
               onResume(row.session, resumeActions.newTab.worktreeId)
             }

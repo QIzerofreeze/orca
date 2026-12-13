@@ -1,3 +1,4 @@
+import { useProjectlessChatView } from '@/components/floating-terminal/workspace/projectless-chat-view'
 import { memo, Suspense, useCallback, useRef } from 'react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import { useTranslate } from '@/i18n/use-translate'
@@ -158,6 +159,10 @@ const BotDialogMounts = memo(function BotDialogMounts(): React.JSX.Element {
   )
 })
 
+const ProjectlessChatWorkbench = lazy(
+  () => import('../components/floating-terminal/ProjectlessChatWorkbench')
+)
+
 function ActivePage({ layout }: { layout: AppChromeLayout }): React.JSX.Element {
   const { activeView, hasActiveWorktree, activePendingCreationId, creationLayoutActive } = layout
   return (
@@ -191,6 +196,7 @@ export function AppWorkspaceShell(props: {
 }): React.JSX.Element {
   const t = useTranslate()
   const { layout, floatingWorkspace } = props
+  const inlineChat = useProjectlessChatView()
   const titlebarLeftControls = <TitlebarLeftControls layout={layout} />
   const pageColumnRef = useRef<HTMLDivElement | null>(null)
   useRailPageFocusRecovery(pageColumnRef)
@@ -313,7 +319,9 @@ export function AppWorkspaceShell(props: {
                   }
                 >
                   {layout.shouldMountTerminalWorkbench ? (
-                    <TerminalWorkbenchContainer isVisible={layout.terminalWorkbenchVisible}>
+                    <TerminalWorkbenchContainer
+                      isVisible={layout.terminalWorkbenchVisible && !inlineChat}
+                    >
                       <Suspense fallback={null}>
                         <RecoverableRenderErrorBoundary
                           boundaryId="terminal.workbench"
@@ -341,7 +349,7 @@ export function AppWorkspaceShell(props: {
                         'Retry the page or navigate to another Orca surface.'
                       )}
                     >
-                      <ActivePage layout={layout} />
+                      {inlineChat ? <ProjectlessChatWorkbench /> : <ActivePage layout={layout} />}
                     </RecoverableRenderErrorBoundary>
                   </Suspense>
                   <SharedBotPendingPage />

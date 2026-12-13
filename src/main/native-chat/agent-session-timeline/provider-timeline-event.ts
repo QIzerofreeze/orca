@@ -3,6 +3,7 @@
 // Settled rows never regress; external Stop cancels text/prompts but leaves calls for provider settlement.
 // Each provider child gets a new generation; session.ended rejects all later events.
 
+import type { TurnTokenUsage } from '../../../shared/agent-session/journal/turn-token-usage'
 import type { AgentSessionContextUsage } from '../../../shared/agent-session/conversation-context/agent-session-context-usage'
 import type {
   AgentJournalApprovalItem,
@@ -74,6 +75,7 @@ export type ProviderTimelineEvent =
       outcome?: AgentJournalTurnOutcome
       /** A cancellation Orca made only to take a newer message (AgentJournalTurnLifecycle). */
       steered?: true
+      turnTokens?: TurnTokenUsage
       durationMs?: number
     }
   /** Background-task messages outlive their initiating call/turn and become unverifiable on session end. */

@@ -1,3 +1,4 @@
+import { turnTokenUsage } from '../../../shared/agent-session/journal/turn-token-usage'
 import type { ProviderTimelineEvent } from '../../native-chat/agent-session-timeline/provider-timeline-event'
 import {
   absorbAcpCompactionFrame,
@@ -33,6 +34,31 @@ export const acpPromptTurnId = (clientMessageId: string): string =>
   `${ACP_PROMPT_TURN_PREFIX}${clientMessageId}`
 
 export class AcpPromptTurns {
+  static attachUsage(
+    events: ProviderTimelineEvent[],
+    usage?: {
+      totalTokens: number
+      outputTokens: number
+      cachedReadTokens?: number | null
+      cachedWriteTokens?: number | null
+    } | null
+  ): void {
+    const tokens = turnTokenUsage(usage?.totalTokens, usage?.outputTokens, usage?.cachedReadTokens)
+    const settled = events.findLast((event) => event.type === 'turn.end')
+    if (tokens && settled) {
+      const write = usage?.cachedWriteTokens
+      if (
+        typeof write === 'number' &&
+        Number.isSafeInteger(write) &&
+        write > 0 &&
+        write <= tokens.totalTokens - tokens.outputTokens - (tokens.cachedTokens ?? 0)
+      ) {
+        tokens.cacheWriteTokens = write
+      }
+      settled.turnTokens = tokens
+    }
+  }
+
   current?: AcpPromptTurn
   /** Retain the ended prompt so its reply can supply a late failure reason. */
   last?: AcpPromptTurn

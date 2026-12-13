@@ -322,6 +322,10 @@ export type AgentSessionConversationName = {
   namingError?: AgentSessionNamingError
   /** The chat's agent, so an older fork can title itself from an unnamed source no longer open. */
   agent?: AgentSessionStatusSummary['agent']
+  /** Last conversation turn or update timestamp (epoch ms), for relative-time sidebar badges. */
+  updatedAt?: number
+  /** False while a newly created chat has never sent a message (draft). */
+  hasMessages?: boolean
 } & Pick<AgentSessionStatusSummary, 'conversationNameSource' | 'forkedFrom'>
 
 /** Retain projections after child eviction; idle remains idle. Tabs decide list membership, never this feed. */

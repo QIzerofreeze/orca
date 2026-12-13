@@ -100,6 +100,7 @@ export type NativeChatMessageSlot = {
   /** In a turn: whether this row holds its response actions, even when tools or thoughts follow:
    *  the last drawn response with words, else the last with images. Absent outside a turn. */
   endsResponse?: boolean
+  responseUsage?: NativeChatTurnStatus
   /** This response is the newest one in the conversation. */
   latestResponse?: boolean
   turnDiff: NativeChatTurnDiff | undefined
@@ -330,7 +331,7 @@ export function buildNativeChatTranscript(
     typography
   )
   if (input.inSubagentSheet !== true) {
-    chargeNativeChatResponseControls(drawn, typography)
+    chargeNativeChatResponseControls(drawn, turnStatuses.completedByTurn, typography)
   }
   markNativeChatActivityJoins(drawn, typography)
   markNativeChatTurnBarJoins(drawn, typography)

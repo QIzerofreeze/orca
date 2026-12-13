@@ -17,9 +17,11 @@ import { lastVerifiedRuntimeStatus } from '../../../../../shared/remote-runtime/
 import { useRuntimeHostStatusSelector } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { useAppStore } from '@/store'
 import {
+  LOCAL_EXECUTION_HOST_ID,
   parseRoutableExecutionHostId,
   type ExecutionHostId
 } from '../../../../../shared/execution-host/execution-host'
+import { noteDeletedProjectlessChat } from '@/components/sidebar/chrome/projectless-chat-history'
 import {
   AGENT_SESSION_DELETE_RUNTIME_CAPABILITY,
   orcaChatDeleteRefusalText,
@@ -32,6 +34,7 @@ export type OrcaChatDeleteTarget = {
   sessionId: string
   /** The pairing that listed the chat (Session History's row); else the current one when asked. */
   pairingRevision?: number
+  requiredConfirmation?: string
 }
 
 const SETTINGS_SECTION_ID = 'general-skip-delete-chat-confirm'
@@ -95,29 +98,33 @@ export function useDeleteOrcaChat(): (target: OrcaChatDeleteTarget) => Promise<b
         toast.error(hostUpdateReason(hostLabel))
         return false
       }
-      if (!state.settings?.skipDeleteChatConfirm) {
+      if (target.requiredConfirmation || !state.settings?.skipDeleteChatConfirm) {
         const confirmed = await confirm({
           title: translate('chats.delete.title', 'Delete this chat?'),
-          description: hostLabel
-            ? translate(
-                'chats.delete.descriptionHost',
-                "Removes this chat from {{host}}. This can't be undone.",
-                { host: hostLabel }
-              )
-            : translate('chats.delete.undone', "This can't be undone."),
+          description:
+            target.requiredConfirmation ??
+            (hostLabel
+              ? translate(
+                  'chats.delete.descriptionHost',
+                  "Removes this chat from {{host}}. This can't be undone.",
+                  { host: hostLabel }
+                )
+              : translate('chats.delete.undone', "This can't be undone.")),
           confirmLabel: translate('chats.delete.action', 'Delete'),
           confirmVariant: 'destructive',
-          dontAskAgain: {
-            onConfirmed: () =>
-              persistConfirmationSkipPreference({
-                updates: { skipDeleteChatConfirm: true },
-                settingsSectionId: SETTINGS_SECTION_ID,
-                // The throwing write, so a failed save says so instead of claiming it.
-                updateSettings: state.updateSettingsOrThrow,
-                openSettingsPage: state.openSettingsPage,
-                openSettingsTarget: state.openSettingsTarget
-              })
-          }
+          dontAskAgain: target.requiredConfirmation
+            ? undefined
+            : {
+                onConfirmed: () =>
+                  persistConfirmationSkipPreference({
+                    updates: { skipDeleteChatConfirm: true },
+                    settingsSectionId: SETTINGS_SECTION_ID,
+                    // The throwing write, so a failed save says so instead of claiming it.
+                    updateSettings: state.updateSettingsOrThrow,
+                    openSettingsPage: state.openSettingsPage,
+                    openSettingsTarget: state.openSettingsTarget
+                  })
+              }
         })
         if (!confirmed) {
           return false
@@ -134,6 +141,9 @@ export function useDeleteOrcaChat(): (target: OrcaChatDeleteTarget) => Promise<b
         )
         // Not found: another delete got there first, so the chat is gone all the same.
         if (result.outcome === 'deleted' || result.reason === 'not-found') {
+          if (target.hostId === LOCAL_EXECUTION_HOST_ID) {
+            noteDeletedProjectlessChat(target.sessionId)
+          }
           return true
         }
         toast.error(orcaChatDeleteRefusalText(translate, result.reason))

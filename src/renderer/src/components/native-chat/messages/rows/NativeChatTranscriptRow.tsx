@@ -257,6 +257,7 @@ export const NativeChatTranscriptRow = memo(function NativeChatTranscriptRow({
           inAutomationTurn={slot.inAutomationTurn === true}
           inActingTurn={slot.inActingTurn === true}
           endsResponse={slot.endsResponse}
+          responseUsage={slot.responseUsage}
           latestResponse={slot.latestResponse === true}
           onScrollMessageToTop={context.onScrollMessageToTop}
           deliveryNotice={deliveryNotice}

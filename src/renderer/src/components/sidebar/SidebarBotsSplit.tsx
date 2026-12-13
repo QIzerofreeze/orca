@@ -58,18 +58,25 @@ export function holdSidebarBotsHeightForSearch(inside: Element): () => void {
 export function SidebarProjectsListSlot({
   botsShown,
   collapsed = false,
+  fitContent = false,
   children
 }: {
   botsShown: boolean
   /** Hidden, not unmounted, so the list keeps its scroll and open dialogs. */
   collapsed?: boolean
+  /** Size to the list's content up to available height so sections below sit directly under Projects. */
+  fitContent?: boolean
   children: React.ReactNode
 }): React.JSX.Element {
   return (
     <div
       data-sidebar-projects-list=""
-      className={cn('flex min-h-0 flex-1 flex-col', collapsed && 'hidden')}
-      style={botsShown ? { minHeight: SIDEBAR_PROJECTS_MIN_LIST_HEIGHT } : undefined}
+      className={cn(
+        'flex flex-col',
+        fitContent ? 'shrink-0' : 'min-h-0 flex-1',
+        collapsed && 'hidden'
+      )}
+      style={botsShown && !fitContent ? { minHeight: SIDEBAR_PROJECTS_MIN_LIST_HEIGHT } : undefined}
     >
       {children}
     </div>
@@ -81,11 +88,14 @@ export function SidebarProjectsListSlot({
 export function SidebarBotsSplit({
   projectsCollapsed = false,
   projectsFirst = false,
+  fitContent = false,
   children
 }: {
   /** Folded Projects leaves Bots the whole height, with no seam to drag. */
   projectsCollapsed?: boolean
   projectsFirst?: boolean
+  /** Avoid stretching empty space below Bots when another section sits under Projects. */
+  fitContent?: boolean
   children: React.ReactNode
 }): React.JSX.Element {
   const t = useTranslate()
@@ -100,7 +110,7 @@ export function SidebarBotsSplit({
   const { containerRef, onResizeStart, isResizing } = useSidebarResize<HTMLDivElement>({
     axis: 'y',
     isOpen: true,
-    width: fillsSidebar ? DEFAULT_CAP : (savedHeight ?? DEFAULT_CAP),
+    width: fitContent || fillsSidebar ? DEFAULT_CAP : (savedHeight ?? DEFAULT_CAP),
     minWidth: SIDEBAR_BOTS_MIN_HEIGHT,
     maxWidth: Infinity,
     deltaSign: resizeDirection,
@@ -176,11 +186,11 @@ export function SidebarBotsSplit({
         'relative flex min-h-12 flex-col border-worktree-sidebar-section-divider pb-2',
         projectsFirst ? 'scroll-mt-1 border-t' : 'scroll-mb-1 border-b',
         'has-[[data-bot-sidebar-search=single-row]]:min-h-34 has-[[data-bot-sidebar-search=multiple-rows]]:min-h-47',
-        fillsSidebar ? 'flex-1' : 'max-h-[40%]'
+        fitContent ? 'shrink-0' : fillsSidebar ? 'flex-1' : 'max-h-[40%]'
       )}
     >
       {children}
-      {collapsed || projectsCollapsed ? null : (
+      {collapsed || projectsCollapsed || fitContent ? null : (
         <div
           role="separator"
           tabIndex={0}

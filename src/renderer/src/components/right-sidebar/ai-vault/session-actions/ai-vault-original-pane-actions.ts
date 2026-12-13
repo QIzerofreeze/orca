@@ -15,6 +15,8 @@ import {
   openDesktopStructuredSession
 } from '@/lib/agent-session/open/activate-ai-vault-structured-session'
 import { isBotGroupMemberSession } from '../../../../../../shared/bots/bot-group'
+import { isProjectlessChatId } from '../../../../../../shared/agent-session/identity/projectless-chat'
+import { revealProjectlessChats } from '@/components/floating-terminal/workspace/projectless-chat-view'
 import { findStructuredAgentSessionTab } from '@/lib/agent-session/structured-agent-session-tab-activation'
 import { flashChatPaneRim } from '@/components/terminal-pane/input/focus/focused-pane-rim-flash'
 import { translate } from '@/i18n/i18n'
@@ -102,6 +104,10 @@ export function useAiVaultOriginalPaneActions(): {
         return activateAiVaultStructuredSession(session)
       }
       if (session.structuredSession && isStructuredSessionOpen(session)) {
+        if (isProjectlessChatId(session.structuredSession.sessionId)) {
+          revealProjectlessChats(session.structuredSession.sessionId)
+          return true
+        }
         const result = await openDesktopStructuredSession(
           { kind: 'history', structuredSession: session.structuredSession, agent: session.agent },
           { retry: () => jumpToOriginalPane(session) }

@@ -11,6 +11,8 @@ type RightSidebarActivityVisibilityState = {
   isGroupHome?: boolean
   /** The focused native chat has started orchestration workers, which the Activity panel lists. */
   hasChatWorkers?: boolean
+  /** A projectless chat has no repo or worktree context, so only general panels (Session History and plugins) show. */
+  isProjectless?: boolean
 }
 
 export function getVisibleRightSidebarActivityItems(
@@ -21,9 +23,13 @@ export function getVisibleRightSidebarActivityItems(
     hasRemoteHost,
     isBot,
     isGroupHome = false,
-    hasChatWorkers = false
+    hasChatWorkers = false,
+    isProjectless = false
   }: RightSidebarActivityVisibilityState
 ): ActivityBarItem[] {
+  if (isProjectless) {
+    return items.filter((item) => item.id === 'vault' || Boolean(item.pluginKey))
+  }
   if (isGroupHome) {
     // A group's page keeps its Items; its folder panels are always empty.
     return items.filter((item) => item.botOnly)

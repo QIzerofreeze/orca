@@ -46,14 +46,10 @@ import {
   aiVaultResumeInSessionWorkspaceLabel,
   aiVaultSessionWorkspaceHeading,
   isAiVaultFolderWorkspaceId,
-  aiVaultWorktreeStatusLabel,
-  shouldShowAiVaultWorktreeStatusBadge,
   shouldShowAiVaultSessionWorktreeLine
 } from './ai-vault-session-worktree-affordances'
-import {
-  aiVaultWorktreeCompactPath,
-  type AiVaultSessionWorktreeInfo
-} from '../../../../../../shared/ai-vault/session-display/ai-vault-session-worktree'
+import type { AiVaultSessionWorktreeInfo } from '../../../../../../shared/ai-vault/session-display/ai-vault-session-worktree'
+import { WorktreeMetadataLines } from './AiVaultSessionWorktreeMetadata'
 
 export function SessionInlineDetails({
   id,
@@ -68,7 +64,8 @@ export function SessionInlineDetails({
   onResumeInNewChat,
   onResumeInNewCli,
   onOpenLog,
-  actionsHidden = false
+  actionsHidden = false,
+  projectlessRestore
 }: {
   id: string
   session: AiVaultSession
@@ -85,19 +82,22 @@ export function SessionInlineDetails({
   onResumeInNewChat?: () => void
   onResumeInNewCli?: () => void
   onOpenLog?: () => void
-  /** Hides the action bar; the details stay. */
   actionsHidden?: boolean
+  projectlessRestore?: string | false
 }): React.JSX.Element {
   const t = useTranslate()
-  // Zero-turn sessions cannot resume meaningful content; show not-saved status instead.
   const referenceSession = isAntigravityReferenceSession(session)
   const hasResumableContent = isAiVaultSessionResumableContent(session)
-  const showResumeInWorktree = hasResumableContent && Boolean(resumeActions.worktree.worktreeId)
-  // Native resume ignores the target and opens the chat in its owning workspace.
-  const showResumeInNewTab =
+  const showResumeInWorktree =
+    projectlessRestore === undefined &&
     hasResumableContent &&
-    (!resumeActions.worktree.worktreeId ||
-      (!session.structuredSession && Boolean(resumeActions.newTab.worktreeId)))
+    Boolean(resumeActions.worktree.worktreeId)
+  const showResumeInNewTab =
+    typeof projectlessRestore === 'string' ||
+    (projectlessRestore === undefined &&
+      hasResumableContent &&
+      (!resumeActions.worktree.worktreeId ||
+        (!session.structuredSession && Boolean(resumeActions.newTab.worktreeId))))
   // Native activation ignores terminal target eligibility, so either resumable target is enough.
   const resumeInWorktreeDisabled =
     resumeActions.worktree.disabled && (!session.structuredSession || resumeActions.newTab.disabled)
@@ -171,12 +171,14 @@ export function SessionInlineDetails({
               className="h-7 shrink-0 px-2.5 text-[11px]"
             >
               <Play className="size-3.5" />
-              {referenceSession
-                ? t('aiVault.continueInCliNewTab', 'Continue in CLI tab')
-                : t(
-                    'auto.components.right.sidebar.AiVaultSessionRow.resumeInNewTab',
-                    'Resume in New Tab'
-                  )}
+              {typeof projectlessRestore === 'string'
+                ? projectlessRestore
+                : referenceSession
+                  ? t('aiVault.continueInCliNewTab', 'Continue in CLI tab')
+                  : t(
+                      'auto.components.right.sidebar.AiVaultSessionRow.resumeInNewTab',
+                      'Resume in New Tab'
+                    )}
             </Button>
           ) : null}
           {chatFirst ? null : resumeInNewChatButton}
@@ -333,64 +335,6 @@ function ConversationTurnCard({
   )
 }
 
-function WorktreeMetadataLines({
-  worktreeInfo,
-  vaultScope
-}: {
-  worktreeInfo: AiVaultSessionWorktreeInfo
-  vaultScope: AiVaultScope
-}): React.JSX.Element {
-  const t = useTranslate()
-  const compactPath = aiVaultWorktreeCompactPath(worktreeInfo.path)
-  const pathLine =
-    compactPath && compactPath !== worktreeInfo.label ? compactPath : worktreeInfo.path
-  const showPathLine = Boolean(pathLine) && pathLine !== worktreeInfo.label
-
-  return (
-    <div className="grid min-w-0 gap-1 text-[11px] leading-4">
-      <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5">
-        {shouldShowAiVaultWorktreeStatusBadge(worktreeInfo.status, {
-          vaultScope
-        }) ? (
-          <>
-            <span className="shrink-0 text-[10px] font-medium uppercase tracking-[0.04em] text-muted-foreground">
-              {aiVaultWorktreeStatusLabel(worktreeInfo.status, worktreeInfo.worktreeId, t)}
-            </span>
-            <span className="shrink-0 text-muted-foreground/45">·</span>
-          </>
-        ) : null}
-        <span className="min-w-0 text-[12px] font-medium leading-4 text-foreground">
-          {worktreeInfo.label}
-        </span>
-      </div>
-      {showPathLine ? (
-        <WorktreePathHint compactPath={pathLine} fullPath={worktreeInfo.path} />
-      ) : null}
-    </div>
-  )
-}
-
-function WorktreePathHint({
-  compactPath,
-  fullPath
-}: {
-  compactPath: string
-  fullPath: string
-}): React.JSX.Element {
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <div className="min-w-0 truncate font-mono text-[11px] leading-4 text-muted-foreground">
-          {compactPath}
-        </div>
-      </TooltipTrigger>
-      <TooltipContent side="top" sideOffset={4} className="max-w-sm break-all font-mono text-xs">
-        {fullPath}
-      </TooltipContent>
-    </Tooltip>
-  )
-}
-
 function SessionDetailEmptyState({ message }: { message: string }): React.JSX.Element {
   return (
     <div className="rounded-md border border-dashed border-sidebar-border/80 px-2.5 py-2 text-[11px] leading-4 text-muted-foreground">
@@ -403,17 +347,13 @@ function conversationRoleLabel(
   role: AiVaultSession['previewMessages'][number]['role'],
   t: Translate = translate
 ): string {
-  if (role === 'user') {
-    return t('auto.components.right.sidebar.AiVaultSessionDetails.userRole', 'You')
-  }
-  if (role === 'assistant') {
-    return t('auto.components.right.sidebar.AiVaultSessionDetails.agentRole', 'Agent')
-  }
-  if (role === 'tool') {
-    return t('auto.components.right.sidebar.AiVaultSessionDetails.toolRole', 'Tool')
-  }
-  if (role === 'system') {
-    return t('auto.components.right.sidebar.AiVaultSessionDetails.systemRole', 'System')
-  }
-  return t('auto.components.right.sidebar.AiVaultSessionDetails.sessionRole', 'Session')
+  return role === 'user'
+    ? t('auto.components.right.sidebar.AiVaultSessionDetails.userRole', 'You')
+    : role === 'assistant'
+      ? t('auto.components.right.sidebar.AiVaultSessionDetails.agentRole', 'Agent')
+      : role === 'tool'
+        ? t('auto.components.right.sidebar.AiVaultSessionDetails.toolRole', 'Tool')
+        : role === 'system'
+          ? t('auto.components.right.sidebar.AiVaultSessionDetails.systemRole', 'System')
+          : t('auto.components.right.sidebar.AiVaultSessionDetails.sessionRole', 'Session')
 }

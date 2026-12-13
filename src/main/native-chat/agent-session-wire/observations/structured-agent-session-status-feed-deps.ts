@@ -110,6 +110,8 @@ export function structuredAgentSessionNamingSnapshot(
     sessionId: entry.sessionId,
     conversationName: entry.conversationName ?? null,
     agent: entry.provider,
+    updatedAt: entry.lastTurn?.at ?? entry.updatedAt ?? entry.createdAt,
+    hasMessages: Boolean(entry.lastTurn) || !entry.neverStarted,
     ...structuredSummaryConversationNaming(entry, deps.namingFailure?.(entry.sessionId))
   }))
   return {

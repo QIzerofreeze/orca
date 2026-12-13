@@ -3,6 +3,7 @@ import type { ClaudeContextFacts } from '../../context-usage/claude-context-fact
 import type { ClaudeStructuredSessionEvent } from '../lifecycle/claude-structured-session-event'
 import { journalClaudeFullAccessRefusal } from '../permissions/claude-full-access-refusal-notice'
 import type { ClaudeOpenTurn } from '../turns/claude-open-turn'
+import { claudeSubagentTurnUsageFor } from '../turns/claude-subagent-turn-usage'
 import { isRootClaudeFrame } from '../turns/claude-turn-opening'
 import type { ClaudeJournalTranslatorDeps } from './claude-journal-translator-contract'
 
@@ -10,7 +11,7 @@ type ClaudeRootCycleObservationDeps = {
   context: Pick<ClaudeContextFacts, 'observe'>
   turn: Pick<
     ClaudeOpenTurn,
-    'observeProviderCycleStart' | 'observeProviderCycleWork' | 'inputChoiceWorkObserved'
+    'id' | 'observeProviderCycleStart' | 'observeProviderCycleWork' | 'inputChoiceWorkObserved'
   >
   deps: ClaudeJournalTranslatorDeps
   turnScope: () => AgentJournalTurnScope
@@ -22,6 +23,7 @@ export function observeClaudeRootCycleFrame(
   { context, turn, deps, turnScope }: ClaudeRootCycleObservationDeps
 ): void {
   context.observe(event.message, event.observedAt ?? Date.now())
+  claudeSubagentTurnUsageFor(turn).observe(event.message, turn.id)
   // Root init starts a cycle; replays after root work fold into it, while task frames do not mark cycle work.
   if (!isRootClaudeFrame(event.message)) {
     return

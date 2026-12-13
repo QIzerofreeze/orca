@@ -6,7 +6,7 @@ export type FloatingWorkspacePanelVisibilityState = Pick<
   AppState,
   'settings' | 'floatingWorkspacePanelOpen'
 > &
-  Partial<Pick<AppState, 'floatingWorkspaceEnabledForWindow'>>
+  Partial<Pick<AppState, 'floatingWorkspaceEnabledForWindow' | 'projectlessChatOpen'>>
 
 type FloatingVisibleTabCountState = Pick<
   AppState,
@@ -32,7 +32,10 @@ let floatingVisibleTabCountCache: FloatingVisibleTabCountCache | null = null
 export function selectFloatingWorkspacePanelVisible(
   state: FloatingWorkspacePanelVisibilityState
 ): boolean {
-  return selectFloatingWorkspaceEnabled(state) && state.floatingWorkspacePanelOpen
+  return (
+    state.projectlessChatOpen === true ||
+    (selectFloatingWorkspaceEnabled(state) && state.floatingWorkspacePanelOpen)
+  )
 }
 
 export function selectFloatingWorkspaceEnabled(

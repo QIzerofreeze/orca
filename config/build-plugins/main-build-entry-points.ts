@@ -61,6 +61,7 @@ export const MAIN_BUILD_ENTRY_POINTS: Record<string, string> = {
     'src/main/worker-thread-child-process/worker-thread-child-process-entry.ts'
   ),
   // Usage scans synchronously walk histories/SQLite; keep them off the main loop.
+  'local-usage-worker-entry': resolve('src/main/stats/local-usage/local-usage-worker-entry.ts'),
   'usage-scan-worker-entry': resolve('src/main/usage/scan-worker/usage-scan-worker-entry.ts'),
   'codex-history-disk-usage-worker-entry': resolve(
     'src/main/codex/history/disk-usage/codex-history-disk-usage-worker-entry.ts'

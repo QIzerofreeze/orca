@@ -1,3 +1,4 @@
+import type { LocalReport } from '../../../shared/diagnostics/local-usage'
 import type { BrowserExtensionsBannerAssignmentReply } from '../../../shared/browser/extensions/browser-extensions-banner'
 import type { ResourceViewAdmission } from '../../../shared/diagnostics/resource-view-admission'
 import type { PerfNoticeSignals } from '../../../shared/diagnostics/perf-notice-signals'
@@ -6,6 +7,8 @@ import type { FrameMainWindowState } from '../../../shared/diagnostics/frame-win
 import type { MemorySnapshot, StatsSummary } from '../../../shared/diagnostics/process-stats-types'
 
 export type StatsApi = {
+  getCachedLocalUsage?: () => Promise<LocalReport | null>
+  scanLocalUsage?: () => Promise<LocalReport>
   getSummary: () => Promise<StatsSummary>
 }
 

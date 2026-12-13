@@ -1,3 +1,4 @@
+import type { TurnTokenUsage } from './turn-token-usage'
 import type { AgentJournalTurnOutcome } from '../../agent-status/lifecycle/agent-turn-outcome'
 import type { AgentSessionContextUsage } from '../conversation-context/agent-session-context-usage'
 
@@ -10,6 +11,7 @@ export const AGENT_JOURNAL_TURN_LIFECYCLE_STATES = [
 export type AgentJournalTurnLifecycleState = (typeof AGENT_JOURNAL_TURN_LIFECYCLE_STATES)[number]
 
 export type AgentJournalTurnLifecycle = {
+  turnTokens?: TurnTokenUsage
   turnId: string
   state: AgentJournalTurnLifecycleState
   /** Absent/unrecognized verdict means unknown, never success. completed alone proves nothing: provider API errors also finish turns. */

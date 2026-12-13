@@ -16,6 +16,7 @@ export const WORKER_THREAD_ENTRY_NAMES = [
   ...(['usage-scan', 'workspace-space-scan', 'worktree-stat'] as const).map(
     (n) => `${n}-worker-entry` as const
   ),
+  'local-usage-worker-entry',
   'codex-history-disk-usage-worker-entry',
   'github-cache-writer-worker-entry',
   'codex-account-copies-worker-entry',

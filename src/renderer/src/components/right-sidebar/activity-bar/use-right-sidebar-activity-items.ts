@@ -35,6 +35,7 @@ import { useBotNeedsYouCount, useBotNow } from '../../bots/use-bot-now'
 import { usePublishedBotsNeedsYou } from '../../bots/bot-needs-you-published'
 import { useBotGroupMembers } from '../../bots/use-bot-group-members'
 import { useCanViewTeammates } from '@/runtime/teammate-view/teammate-view-owner'
+import { selectProjectlessChatView } from '@/components/floating-terminal/workspace/projectless-chat-view'
 
 export type RightSidebarActivityItems = {
   visibleItems: ActivityBarItem[]
@@ -56,7 +57,10 @@ export function useRightSidebarActivityItems({
   const sourceControlShortcut = useShortcutLabel('sidebar.sourceControl.toggle')
   const checksShortcut = useShortcutLabel('sidebar.checks.toggle')
   const portsShortcut = useShortcutLabel('sidebar.ports.toggle')
-  const activeWorktreeId = useAppStore((s) => (rightSidebarOpen ? s.activeWorktreeId : null))
+  const isProjectless = useAppStore(selectProjectlessChatView)
+  const activeWorktreeId = useAppStore((s) =>
+    rightSidebarOpen && !isProjectless ? s.activeWorktreeId : null
+  )
   // Hide Git-only tabs for folder workspaces.
   const activeWorktree = useAppStore((s) =>
     activeWorktreeId ? (s.getKnownWorktreeById(activeWorktreeId) ?? null) : null
@@ -166,7 +170,8 @@ export function useRightSidebarActivityItems({
           hasRemoteHost,
           isBot,
           isGroupHome,
-          hasChatWorkers
+          hasChatWorkers,
+          isProjectless
         }),
         (item) => activityItemStatus(item, checksStatus)
       ),
@@ -178,11 +183,13 @@ export function useRightSidebarActivityItems({
       isBot,
       isGroupHome,
       hasChatWorkers,
+      isProjectless,
       checksStatus
     ]
   )
 
-  const activeFolderWorkspaceKey = isFolderWorkspace ? physicalActiveWorktreeId : null
+  const activeFolderWorkspaceKey =
+    !isProjectless && isFolderWorkspace ? physicalActiveWorktreeId : null
 
   return {
     visibleItems,
@@ -190,6 +197,6 @@ export function useRightSidebarActivityItems({
     pluginSystemEnabled,
     pluginFetchStatus,
     installedPluginTabKeys,
-    isBotPage: isBot
+    isBotPage: !isProjectless && isBot
   }
 }

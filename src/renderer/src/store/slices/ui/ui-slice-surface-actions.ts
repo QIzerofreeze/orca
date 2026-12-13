@@ -201,6 +201,7 @@ export function createUiSurfaceActions(set: UISliceSet, _get: UISliceGet): Parti
           : { floatingWorkspacePath: path || null }
       ),
     // Restore floating panel size/open state to avoid reopen/remaximize reflow of live TUI buffers (floating-terminal-panel-view-state).
+    projectlessChatOpen: false,
     floatingWorkspacePanelOpen: readPersistedFloatingTerminalPanelViewState()?.open === true,
     setFloatingWorkspacePanelOpen: (open) =>
       set((state) =>

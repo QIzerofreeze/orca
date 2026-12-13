@@ -1,3 +1,4 @@
+import type { TurnTokenUsage } from '../../../agent-session/journal/turn-token-usage'
 // Shared turn status/copy for desktop translations and direct mobile rendering; platforms own their clocks.
 
 import type { AgentSessionTurnRetryActivity } from '../../../agent-session/agent-session-wire'
@@ -166,7 +167,13 @@ export type NativeChatTurnTiming = {
   workedSeconds: number | null
 }
 
-export type NativeChatTurnStatus = {
+export type NativeChatTurnUsage = {
+  model?: string
+  turnTokens?: TurnTokenUsage
+  elapsedMs?: number
+}
+
+export type NativeChatTurnStatus = NativeChatTurnUsage & {
   startedAt: number | null
   thinking: boolean
   workedSeconds: number | null
@@ -250,7 +257,7 @@ export function reduceNativeChatTurnTiming(
 
 /** A turn duration the execution host recorded, which outranks anything this
  *  platform observed locally. */
-export type NativeChatSettledTurn = {
+export type NativeChatSettledTurn = NativeChatTurnUsage & {
   startedAt: number
   workedSeconds: number
   verdict?: AgentTurnOutcome
@@ -294,6 +301,9 @@ export function selectNativeChatTurnStatuses(
       startedAt: settled.startedAt,
       thinking: false,
       workedSeconds: settled.workedSeconds,
+      ...(settled.model ? { model: settled.model } : {}),
+      ...(settled.turnTokens ? { turnTokens: settled.turnTokens } : {}),
+      ...(settled.elapsedMs !== undefined ? { elapsedMs: settled.elapsedMs } : {}),
       ...(settled.verdict ? { verdict: settled.verdict } : {})
     }
   }

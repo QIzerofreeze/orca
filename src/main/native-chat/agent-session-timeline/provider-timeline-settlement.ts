@@ -32,6 +32,7 @@ export type ProviderTimelineTurnEnd =
       completedAt?: number
       outcome?: AgentJournalTurnLifecycle['outcome']
       steered?: true
+      turnTokens?: AgentJournalTurnLifecycle['turnTokens']
       durationMs?: number
     }
   | { state: 'unverifiable' }
@@ -57,6 +58,7 @@ export function endedProviderTimelineTurn(
     ...(end.steered ? { steered: true as const } : {}),
     ...opened,
     ...(end.completedAt !== undefined ? { completedAt: end.completedAt } : {}),
+    ...(end.turnTokens ? { turnTokens: end.turnTokens } : {}),
     ...(end.durationMs !== undefined ? { durationMs: end.durationMs } : {})
   }
 }

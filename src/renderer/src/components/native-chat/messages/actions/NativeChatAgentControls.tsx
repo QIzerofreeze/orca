@@ -13,6 +13,7 @@ export function NativeChatAgentControls({
   timestamp,
   onScrollToTop,
   action,
+  usage,
   hoverStrip = false,
   className
 }: {
@@ -23,6 +24,7 @@ export function NativeChatAgentControls({
   onScrollToTop: () => void
   /** A row action of its own, drawn beside Copy (Fork). */
   action?: React.ReactNode
+  usage?: React.ReactNode
   /** Drawn over the gap below where a pointer hovers; a "New" line under it leaves it room. */
   hoverStrip?: boolean
   className?: string
@@ -40,7 +42,11 @@ export function NativeChatAgentControls({
       data-native-chat-find-skip
       data-native-chat-reply-actions
       data-native-chat-hover-strip={hoverStrip ? 'reply' : undefined}
-      className={cn('-ml-1.25 flex h-5 items-center gap-1', className)}
+      className={cn(
+        '-ml-1.25 flex h-5 items-center gap-1',
+        usage && 'mt-2 h-7 max-w-full',
+        className
+      )}
     >
       {/* A visual line means nothing pasted outside Orca, so the copy leaves it out. An image-only
           response has nothing to copy, so it has no Copy. */}
@@ -72,6 +78,7 @@ export function NativeChatAgentControls({
           {scrollToTopLabel}
         </TooltipContent>
       </Tooltip>
+      {usage}
       <NativeChatMessageTimestamp timestamp={timestamp} />
     </div>
   )

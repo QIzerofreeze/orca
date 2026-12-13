@@ -13,6 +13,7 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 import { useSidebarResize } from '@/hooks/useSidebarResize'
 import SidebarHeader from './chrome/SidebarHeader'
 import SidebarNav from './chrome/SidebarNav'
+import { ProjectlessChatSection } from './chrome/ProjectlessChatSection'
 import { setSidebarLiveWidth } from './chrome/sidebar-live-width'
 import SetupScriptPromptCard from './setup-script-prompts/SetupScriptPromptCard'
 import WorktreeList from './worktree-list/listing/WorktreeList'
@@ -28,6 +29,7 @@ import { useSidebarProjectDrop } from './project-admission/drop/useSidebarProjec
 import { useWorkspaceBoardPanel } from './workspace-board/surface/useWorkspaceBoardPanel'
 import { useWorkspaceRevealBodyRedirect } from './worktree-list/navigation/use-workspace-reveal-body-redirect'
 import { resolveLeftSidebarStyleVariables } from '@/app-shell/appearance/left-sidebar-appearance'
+import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { SidebarActivityBody } from './sidebar-activity-body'
@@ -210,9 +212,11 @@ function Sidebar({
     useSensor(TouchSensor, { activationConstraint: { delay: 200, tolerance: 6 } })
   )
   const botsShown = sidebarBody !== 'agents' && botsEnabled
-  // Projects folds only when Bots is shown, so turning bots off always brings the list back.
+  const projectlessShown = sidebarBody !== 'agents' && !isWebClientLocation()
+  const projectsCollapsible = botsShown || projectlessShown
+  // Projects folds when another sidebar section (Bots or No project) is shown below/above it.
   const projectsCollapsed = useAppStore(
-    (s) => botsShown && s.collapsedGroups.has(PROJECTS_SECTION_GROUP_KEY)
+    (s) => projectsCollapsible && s.collapsedGroups.has(PROJECTS_SECTION_GROUP_KEY)
   )
   const sidebarRef = React.useCallback(
     (node: HTMLDivElement | null) => {
@@ -228,6 +232,7 @@ function Sidebar({
       key="bots"
       projectsCollapsed={projectsCollapsed}
       projectsFirst={projectsFirst}
+      fitContent={projectlessShown}
     >
       <React.Suspense fallback={null}>
         <SidebarBotsSection onOpenBot={closeWorkspaceBoard} reorderable />
@@ -243,7 +248,8 @@ function Sidebar({
         onWorkspaceBoardMenuOpenChange={setWorkspaceBoardMenuOpen}
         activityOptionsTarget={setAgentOptionsTarget}
         activityCountTarget={setActivityCountTarget}
-        collapsible={botsShown}
+        collapsible={projectsCollapsible}
+        reorderable={botsShown}
         projectsCollapseTarget={setProjectsCollapseTarget}
       />
       {!isPairedWebClientWindow() && (
@@ -283,7 +289,11 @@ function Sidebar({
               <WorktreeCardsIntroNotice />
             </>
           )}
-          <SidebarProjectsListSlot botsShown={botsShown} collapsed={projectsCollapsed}>
+          <SidebarProjectsListSlot
+            botsShown={botsShown}
+            collapsed={projectsCollapsed}
+            fitContent={projectlessShown}
+          >
             <WorktreeList
               scrollOffsetRef={worktreeScrollOffsetRef}
               scrollAnchorRef={worktreeScrollAnchorRef}
@@ -302,6 +312,7 @@ function Sidebar({
           </SidebarProjectsListSlot>
           {projectsCollapsed ? null : <WslMovedProjectsSection />}
           {projectsCollapsed ? null : <HiddenProjectsSection />}
+          <ProjectlessChatSection />
         </>
       )}
     </React.Fragment>

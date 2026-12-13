@@ -1,3 +1,5 @@
+import { isProjectlessChatId } from '../../../../../shared/agent-session/identity/projectless-chat'
+import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
 import { structuredAgentSessionCreateParams } from '../../../../../shared/agent-session/lifecycle/operations/structured-agent-session-create'
 import { createOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address'
 import type {
@@ -93,13 +95,20 @@ export function createStructuredAgentSessionLaunchIntent(
   resumeFrom?: StructuredAgentSessionResumeSource,
   hostSeedOptions?: LaunchSeed,
   activate = true,
-  forkFrom?: StructuredAgentSessionForkSource
+  forkFrom?: StructuredAgentSessionForkSource,
+  requestId?: string
 ): StructuredAgentSessionLaunchIntent {
   const owner = structuredAgentSessionOwnerTarget(
     worktreeId,
     executionHostId ?? resolveStructuredAgentSessionOwner(useAppStore.getState(), worktreeId)
   )
-  const sessionId = createOrcaSessionId(createNonSecureContextUuid)
+  const projectless =
+    worktreeId === FLOATING_TERMINAL_WORKTREE_ID &&
+    !resumeFrom &&
+    !forkFrom &&
+    requestId &&
+    isProjectlessChatId(requestId)
+  const sessionId = createOrcaSessionId(projectless ? () => requestId : createNonSecureContextUuid)
   if (activate) {
     recordWebSessionFocusIntent(
       structuredAgentSessionFocusOwner(owner.target),

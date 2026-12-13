@@ -20,9 +20,9 @@ export function SidebarWorktreeListEmptyState({
     <div
       data-worktree-sidebar-container
       data-contextual-tour-target="workspace-list"
-      className="relative min-h-0 flex-1"
+      className="relative flex min-h-0 flex-initial flex-col"
     >
-      <div className="worktree-sidebar-scrollbar flex h-full flex-col overflow-y-auto overflow-x-hidden pl-1 pt-px">
+      <div className="worktree-sidebar-scrollbar flex min-h-0 flex-initial flex-col overflow-y-auto overflow-x-hidden pl-1 pt-px">
         <div className="flex flex-col items-center gap-2 px-4 py-6 text-center text-[11px] text-muted-foreground">
           {discoveryCompleted && (
             <span>

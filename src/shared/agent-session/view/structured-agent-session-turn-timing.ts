@@ -5,6 +5,7 @@ import { automaticSwitchMovedTurnItemIds } from '../journal/automatic-switch-not
 import type {
   AgentJournalRenderItem,
   AgentJournalSubmission,
+  AgentJournalTurnLifecycle,
   AgentJournalTurnLifecycleState
 } from '../journal/agent-session-journal-types'
 import {
@@ -23,6 +24,7 @@ import type {
 import type { AgentSessionLatestTurn } from '../agent-session-wire'
 
 export type StructuredAgentTurnTiming = {
+  turnTokens?: AgentJournalTurnLifecycle['turnTokens']
   state: AgentJournalTurnLifecycleState
   /** Host clock at provider turn-start receipt. */
   startedAt: number
@@ -68,6 +70,7 @@ function readTiming(
     ...(requested !== undefined ? { requestedAt: requested } : {}),
     ...(end !== undefined ? { completedAt: end } : {}),
     ...(measured !== undefined ? { durationMs: measured } : {}),
+    ...(turn.turnTokens ? { turnTokens: turn.turnTokens } : {}),
     observedAt: item.observedAt,
     ...(verdict ? { verdict } : {})
   }
@@ -192,12 +195,30 @@ function settledTurnsOf(
         : {
             startedAt: timing.startedAt,
             workedSeconds,
+            ...(timing.turnTokens ? { turnTokens: timing.turnTokens } : {}),
+            ...(timing.durationMs || timing.completedAt
+              ? {
+                  elapsedMs:
+                    timing.durationMs || (timing.completedAt ?? timing.startedAt) - timing.startedAt
+                }
+              : {}),
             ...(timing.verdict ? { verdict: timing.verdict } : {})
           }
     )
   }
   for (const submission of submissions) {
     const userItemId = agentJournalSubmissionKey(submission.clientMessageId)
+    const entry = settled.get(userItemId)
+    if (entry && submission.options?.model) {
+      entry.model = submission.options.model
+    }
+    if (entry?.turnTokens && submission.options) {
+      const { serviceTier, fastMode } = submission.options
+      const speed = serviceTier === 'priority' || fastMode === 'true' ? 'fast' : serviceTier
+      if (speed && !entry.turnTokens.speed) {
+        entry.turnTokens = { ...entry.turnTokens, speed }
+      }
+    }
     if (submission.dispatchState === 'rejected' && !settled.has(userItemId)) {
       settled.set(userItemId, null)
     }

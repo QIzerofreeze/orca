@@ -31,8 +31,10 @@ type SidebarHeaderProps = {
   activityOptionsTarget?: React.Ref<HTMLDivElement>
   /** Rail on: Activity portals its row count here, after the title. */
   activityCountTarget?: React.Ref<HTMLSpanElement>
-  /** Only with Bots present, so the sidebar never folds down to nothing. */
+  /** Only when another sidebar section is shown, so the sidebar never folds down to nothing. */
   collapsible?: boolean
+  /** Drag-reordering only applies when Bots is shown alongside Projects. */
+  reorderable?: boolean
   projectsCollapseTarget?: React.Ref<HTMLDivElement>
 }
 
@@ -44,6 +46,7 @@ const SidebarHeader = React.memo(function SidebarHeader({
   activityOptionsTarget,
   activityCountTarget,
   collapsible = false,
+  reorderable = collapsible,
   projectsCollapseTarget
 }: SidebarHeaderProps) {
   const t = useTranslate()
@@ -98,7 +101,7 @@ const SidebarHeader = React.memo(function SidebarHeader({
     <SidebarSectionHeader
       title={sidebarTitle}
       sectionId={inboxShowing ? 'activity' : groupBy === 'repo' ? 'projects' : 'workspaces'}
-      reorderable={collapsible}
+      reorderable={reorderable}
       fold={fold}
       tourTarget={groupBy === 'repo' && !inboxShowing ? 'projects-collapse-all' : undefined}
       // WorktreeList portals the collapse-all toggle here; it owns the rendered project rows.

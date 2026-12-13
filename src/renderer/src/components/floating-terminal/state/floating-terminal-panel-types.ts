@@ -12,6 +12,7 @@ export type FloatingWorkspaceTourInteractionSnapshot = {
 }
 
 export type FloatingTerminalPanelProps = {
+  inline?: boolean
   open: boolean
   onOpenChange: (open: boolean) => void
   tourInteractionSnapshot?: FloatingWorkspaceTourInteractionSnapshot | null | undefined

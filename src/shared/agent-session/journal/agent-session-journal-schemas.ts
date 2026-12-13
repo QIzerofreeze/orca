@@ -9,7 +9,7 @@ import * as compactionSchemas from '../conversation-context/agent-session-compac
 import { BOT_JOURNAL_ITEM_BODIES } from './agent-session-journal-bot-item-schemas'
 import { BoundedPayload, ProviderFrame } from './agent-session-journal-bounded-payload-schema'
 import * as z from 'zod'
-import { AgentSessionContextUsageSchema } from '../conversation-context/agent-session-context-usage-schema'
+import * as usageSchemas from '../conversation-context/agent-session-context-usage-schema'
 import { AgentJournalThreadGoalStateSchema } from './agent-session-journal-thread-goal-schema'
 import { AgentSessionFailureFactSchema } from '../failures/agent-session-failure-fact-schema'
 import { knownTags, openDiscriminatedUnion } from './agent-session-journal-open-union'
@@ -260,7 +260,8 @@ const KnownItemBody = z.discriminatedUnion('kind', [
     kind: z.literal('turn'),
     ...TurnLifecycleFields,
     steered: z.literal(true).optional(),
-    contextUsage: AgentSessionContextUsageSchema.optional(),
+    turnTokens: usageSchemas.TurnTokenUsageSchema.optional(),
+    contextUsage: usageSchemas.AgentSessionContextUsageSchema.optional(),
     providerTurnId: z.string().min(1).optional(),
     originTurnItemId: z.string().min(1).optional()
   }),

@@ -53,6 +53,9 @@ export function createSetActiveWorktree(
       }
       return false
     }
+    if (get().projectlessChatOpen) {
+      set({ projectlessChatOpen: false })
+    }
     if (!worktreeId) {
       cancelActiveWorktreeRemoval()
     }

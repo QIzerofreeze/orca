@@ -38,7 +38,8 @@ type FloatingWorkspaceTabSwitchStore = Pick<
   | 'unifiedTabsByWorktree'
 >
 
-const FLOATING_WORKSPACE_PANEL_SELECTOR = '[data-floating-terminal-panel]'
+const FLOATING_WORKSPACE_PANEL_SELECTOR =
+  '[data-floating-terminal-panel], [data-projectless-chat-workbench]'
 
 type EmptyFloatingWorkspaceCloseShortcutEvent = Pick<
   KeyboardEvent,

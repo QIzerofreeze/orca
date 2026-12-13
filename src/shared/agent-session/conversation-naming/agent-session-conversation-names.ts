@@ -78,11 +78,32 @@ function readNamingNote(value: unknown): AgentSessionConversationName | null {
     return null
   }
   const agent = 'agent' in value ? value.agent : undefined
+  const rawUpdatedAt = 'updatedAt' in value ? value.updatedAt : undefined
+  const updatedAt =
+    typeof rawUpdatedAt === 'number' && Number.isFinite(rawUpdatedAt) && rawUpdatedAt > 0
+      ? rawUpdatedAt
+      : undefined
+  const hasMessages =
+    'hasMessages' in value && typeof value.hasMessages === 'boolean'
+      ? value.hasMessages
+      : 'status' in value
+        ? value.status !== null ||
+          ('latestPrompt' in value &&
+            typeof value.latestPrompt === 'string' &&
+            value.latestPrompt.length > 0) ||
+          ('turnOutcome' in value && value.turnOutcome !== undefined) ||
+          ('hostExecutionOwned' in value && value.hostExecutionOwned === true) ||
+          ('lastAssistantMessage' in value &&
+            typeof value.lastAssistantMessage === 'string' &&
+            value.lastAssistantMessage.length > 0)
+        : undefined
   return {
     sessionId: value.sessionId,
     conversationName: name,
     ...(namingError ? { namingError } : {}),
     ...(typeof agent === 'string' && agent && agent.length <= 64 ? { agent } : {}),
+    ...(updatedAt !== undefined ? { updatedAt } : {}),
+    ...(hasMessages !== undefined ? { hasMessages } : {}),
     // Provenance only from a frame that also says whether the chat is a fork.
     ...(forkedFrom !== undefined
       ? {
@@ -106,6 +127,8 @@ function sameNamingNote(
     a.namingError?.failedAt === b.namingError?.failedAt &&
     a.conversationNameSource === b.conversationNameSource &&
     a.agent === b.agent &&
+    a.updatedAt === b.updatedAt &&
+    a.hasMessages === b.hasMessages &&
     'forkedFrom' in a === 'forkedFrom' in b &&
     agentSessionForkNamingEqual(a.forkedFrom, b.forkedFrom)
   )
@@ -128,9 +151,17 @@ function forEachChangedNamingNote(
       return
     }
     const previous = getPrevious(read.sessionId)
-    // A chat's agent never changes; an older host's note just omits it.
-    const note =
-      read.agent === undefined && previous?.agent ? { ...read, agent: previous.agent } : read
+    // A chat's agent never changes; an older host's note just omits it or its timestamp.
+    const note = {
+      ...read,
+      ...(read.agent === undefined && previous?.agent ? { agent: previous.agent } : {}),
+      ...(read.updatedAt === undefined && previous?.updatedAt !== undefined
+        ? { updatedAt: previous.updatedAt }
+        : {}),
+      ...(read.hasMessages === undefined && previous?.hasMessages !== undefined
+        ? { hasMessages: previous.hasMessages }
+        : {})
+    }
     if (!sameNamingNote(previous, note)) {
       onChange(note)
     }

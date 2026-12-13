@@ -23,6 +23,8 @@ import {
   prepareAiVaultSessionForResume,
   prepareAiVaultSessionForTerminalResume
 } from '@/lib/agent-session/resume/history/ai-vault-session-resume-preparation'
+import { isProjectlessChatId } from '../../../../../../shared/agent-session/identity/projectless-chat'
+import { setProjectlessChatArchived } from '@/components/sidebar/chrome/projectless-chat-history'
 import { translate } from '@/i18n/i18n'
 import { describeAiVaultCliForkFailure } from './ai-vault-session-cli-fork'
 import { loadDatabaseAiVaultSessionContinuation } from './ai-vault-session-continuation'
@@ -142,6 +144,10 @@ export function useAiVaultSessionLaunchActions({
   const handleResume = useCallback(
     (session: AiVaultSession, targetWorktreeId?: string): void => {
       if (session.structuredSession) {
+        if (isProjectlessChatId(session.structuredSession.sessionId)) {
+          setProjectlessChatArchived(session.structuredSession.sessionId, false)
+          return
+        }
         void activateAiVaultStructuredSession(session)
         return
       }

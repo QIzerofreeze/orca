@@ -185,13 +185,24 @@ function createCodexTranslation(
           const capturedAt = event.observedAt ?? deps.now?.() ?? Date.now()
           const { threadId, params } = event
           compactions.observeUsage(threadId, params)
-          contextUsage.recordPrimary(primaryThreadId, {
-            activeTurns,
-            attributionFor,
-            threadId,
-            params,
-            capturedAt
-          })
+          if (threadId === primaryThreadId) {
+            contextUsage.recordPrimary(primaryThreadId, {
+              activeTurns,
+              attributionFor,
+              threadId,
+              params,
+              capturedAt
+            })
+          } else {
+            contextUsage.recordSubagent({
+              activeTurns,
+              attributionFor,
+              threadId,
+              params,
+              capturedAt,
+              model: executions.find(threadId)?.model ?? undefined
+            })
+          }
           return publishActivity(event, CODEX_JOURNAL_ADMITTED)
         }
       }

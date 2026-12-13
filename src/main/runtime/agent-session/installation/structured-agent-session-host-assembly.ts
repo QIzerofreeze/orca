@@ -1,3 +1,4 @@
+import { subscribeProjectlessChatTranscripts } from './projectless-chat-transcripts'
 // Loaded on first host install: the host, router and every provider adapter stay out of startup.
 
 import { writeStructuredAgentSessionOrcaNote } from '../../../native-chat/agent-session-wire/structured-agent-session-orca-note'
@@ -181,6 +182,7 @@ export async function installOnJournal(
       onState: delivery.reconcile
     })
   }
+  subscribeProjectlessChatTranscripts(host)
   const turnContextHost = host
   subscribeTurnContextFeeds(turnContextHost, deps.turnContext, (sessionId, clientMessageId, body) =>
     writeStructuredAgentSessionOrcaNote(turnContextHost, sessionId, clientMessageId, body)

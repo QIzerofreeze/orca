@@ -1,0 +1,4217 @@
+{
+  "claude-haiku-4-5-20251001": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000001,
+      "output": 0.000005,
+      "read": 1e-7,
+      "write": 0.00000125,
+      "hour": 0.000002
+    }
+  ],
+  "claude-haiku-4-5": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000001,
+      "output": 0.000005,
+      "read": 1e-7,
+      "write": 0.00000125,
+      "hour": 0.000002
+    }
+  ],
+  "claude-sonnet-4-5": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000003,
+      "output": 0.000015,
+      "read": 3e-7,
+      "write": 0.00000375,
+      "hour": 0.000006
+    }
+  ],
+  "claude-sonnet-4-5-20250929": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000003,
+      "output": 0.000015,
+      "read": 3e-7,
+      "write": 0.00000375,
+      "hour": 0.000006
+    }
+  ],
+  "claude-sonnet-5": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000002,
+      "output": 0.00001,
+      "read": 2e-7,
+      "write": 0.0000025,
+      "hour": 0.000004
+    }
+  ],
+  "claude-sonnet-5-5": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000002,
+      "output": 0.00001,
+      "read": 1e-7,
+      "write": 0.0000025,
+      "hour": 0.000004
+    }
+  ],
+  "claude-sonnet-4-6": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000003,
+      "output": 0.000015,
+      "read": 3e-7,
+      "write": 0.00000375,
+      "hour": 0.000006
+    }
+  ],
+  "claude-sonnet-4-5-20250929-v1:0": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000003,
+      "output": 0.000015,
+      "read": 3e-7,
+      "write": 0.00000375,
+      "hour": 0.000006
+    },
+    {
+      "threshold": 200000,
+      "speed": "standard",
+      "input": 0.000006,
+      "output": 0.0000225,
+      "read": 6e-7,
+      "write": 0.0000075,
+      "hour": 0.000012
+    }
+  ],
+  "claude-opus-4-5-20251101": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000005,
+      "output": 0.000025,
+      "read": 5e-7,
+      "write": 0.00000625,
+      "hour": 0.00001
+    }
+  ],
+  "claude-opus-4-5": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000005,
+      "output": 0.000025,
+      "read": 5e-7,
+      "write": 0.00000625,
+      "hour": 0.00001
+    }
+  ],
+  "claude-opus-4-6": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000005,
+      "output": 0.000025,
+      "read": 5e-7,
+      "write": 0.00000625,
+      "hour": 0.00001
+    }
+  ],
+  "claude-opus-4-6-20260205": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000005,
+      "output": 0.000025,
+      "read": 5e-7,
+      "write": 0.00000625,
+      "hour": 0.00001
+    }
+  ],
+  "claude-opus-4-7": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000005,
+      "output": 0.000025,
+      "read": 5e-7,
+      "write": 0.00000625,
+      "hour": 0.00001
+    }
+  ],
+  "claude-opus-4-7-20260416": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000005,
+      "output": 0.000025,
+      "read": 5e-7,
+      "write": 0.00000625,
+      "hour": 0.00001
+    }
+  ],
+  "claude-fable-5": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00001,
+      "output": 0.00005,
+      "read": 0.000001,
+      "write": 0.0000125,
+      "hour": 0.00002
+    }
+  ],
+  "claude-fable-5-1": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00001,
+      "output": 0.00005,
+      "read": 2.5e-7,
+      "write": 0.0000125,
+      "hour": 0.00002
+    }
+  ],
+  "claude-opus-5-5": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000004,
+      "output": 0.00002,
+      "read": 2e-7,
+      "write": 0.000005,
+      "hour": 0.000008
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.000008,
+      "output": 0.00004,
+      "read": 4e-7,
+      "write": 0.00001,
+      "hour": 0.000016
+    }
+  ],
+  "claude-opus-5": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000005,
+      "output": 0.000025,
+      "read": 5e-7,
+      "write": 0.00000625,
+      "hour": 0.00001
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.00001,
+      "output": 0.00005,
+      "read": 0.000001,
+      "write": 0.0000125,
+      "hour": 0.00002
+    }
+  ],
+  "claude-opus-4-8": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000005,
+      "output": 0.000025,
+      "read": 5e-7,
+      "write": 0.00000625,
+      "hour": 0.00001
+    }
+  ],
+  "deepseek-chat": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 2.8e-7,
+      "output": 4.2e-7,
+      "read": 2.8e-8,
+      "write": 2.8e-7,
+      "hour": 2.8e-7
+    }
+  ],
+  "deepseek-reasoner": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 2.8e-7,
+      "output": 4.2e-7,
+      "read": 2.8e-8,
+      "write": 2.8e-7,
+      "hour": 2.8e-7
+    }
+  ],
+  "qwencloud/deepseek-v4-flash": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 2e-7,
+      "output": 4e-7,
+      "read": 4e-8,
+      "write": 2e-7,
+      "hour": 2e-7
+    }
+  ],
+  "qwencloud/deepseek-v4-flash-0731": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 4.4e-7,
+      "output": 0.00000132,
+      "read": 4.4e-8,
+      "write": 4.4e-7,
+      "hour": 4.4e-7
+    }
+  ],
+  "qwencloud/deepseek-v4-pro": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000024,
+      "output": 0.0000048,
+      "read": 2e-7,
+      "write": 0.0000024,
+      "hour": 0.0000024
+    }
+  ],
+  "qwencloud/deepseek-v4-pro-0813": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00000132,
+      "output": 0.00000396,
+      "read": 1.32e-7,
+      "write": 0.00000132,
+      "hour": 0.00000132
+    }
+  ],
+  "qwencloud/deepseek-v4.1-flash": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 3e-7,
+      "output": 0.0000012,
+      "read": 6e-9,
+      "write": 3e-7,
+      "hour": 3e-7
+    }
+  ],
+  "qwencloud/deepseek-v4.1-flash-1017": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 3e-7,
+      "output": 0.0000012,
+      "read": 6e-9,
+      "write": 3e-7,
+      "hour": 3e-7
+    }
+  ],
+  "qwencloud/glm-5.1": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000014,
+      "output": 0.0000044,
+      "read": 2.6e-7,
+      "write": 0.0000014,
+      "hour": 0.0000014
+    }
+  ],
+  "qwencloud/glm-5.2": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000014,
+      "output": 0.0000044,
+      "read": 2.8e-7,
+      "write": 0.0000014,
+      "hour": 0.0000014
+    }
+  ],
+  "qwencloud/glm-5.3": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000014,
+      "output": 0.0000044,
+      "read": 2.8e-7,
+      "write": 0.0000014,
+      "hour": 0.0000014
+    }
+  ],
+  "qwencloud/glm-5.2-fast-preview": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000028,
+      "output": 0.0000088,
+      "read": 5.6e-7,
+      "write": 0.0000028,
+      "hour": 0.0000028
+    }
+  ],
+  "qwencloud/kimi-k2.7-code": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 9.5e-7,
+      "output": 0.000004,
+      "read": 1.9e-7,
+      "write": 9.5e-7,
+      "hour": 9.5e-7
+    }
+  ],
+  "qwencloud/kimi-k3": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000003,
+      "output": 0.000015,
+      "read": 3e-7,
+      "write": 0.000003,
+      "hour": 0.000006
+    }
+  ],
+  "qwencloud/kimi-k3.1-pro": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000002,
+      "output": 0.00001,
+      "read": 2e-7,
+      "write": 0.000002,
+      "hour": 0.000004
+    }
+  ],
+  "qwencloud/qwen-coder": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 3e-7,
+      "output": 0.0000015,
+      "read": 3e-7,
+      "write": 3e-7,
+      "hour": 3e-7
+    }
+  ],
+  "qwencloud/qwen3.5-flash": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1e-7,
+      "output": 4e-7,
+      "read": 1e-7,
+      "write": 1.25e-7,
+      "hour": 1.25e-7
+    }
+  ],
+  "qwencloud/qwen3.5-flash-2026-02-23": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1e-7,
+      "output": 4e-7,
+      "read": 1e-7,
+      "write": 1e-7,
+      "hour": 1e-7
+    }
+  ],
+  "qwencloud/qwen-max": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000016,
+      "output": 0.0000064,
+      "read": 3.2e-7,
+      "write": 0.0000016,
+      "hour": 0.0000016
+    }
+  ],
+  "qwencloud/qwen-plus-2025-01-25": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 4e-7,
+      "output": 0.0000012,
+      "read": 4e-7,
+      "write": 4e-7,
+      "hour": 4e-7
+    }
+  ],
+  "qwencloud/qwen-plus-2025-04-28": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 4e-7,
+      "output": 0.0000012,
+      "read": 4e-7,
+      "write": 4e-7,
+      "hour": 4e-7
+    }
+  ],
+  "qwencloud/qwen-plus-2025-07-14": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 4e-7,
+      "output": 0.0000012,
+      "read": 4e-7,
+      "write": 4e-7,
+      "hour": 4e-7
+    }
+  ],
+  "qwencloud/qwen-turbo": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 5e-8,
+      "output": 2e-7,
+      "read": 5e-8,
+      "write": 5e-8,
+      "hour": 5e-8
+    }
+  ],
+  "qwencloud/qwen-turbo-2024-11-01": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 5e-8,
+      "output": 2e-7,
+      "read": 5e-8,
+      "write": 5e-8,
+      "hour": 5e-8
+    }
+  ],
+  "qwencloud/qwen-turbo-2025-04-28": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 5e-8,
+      "output": 2e-7,
+      "read": 5e-8,
+      "write": 5e-8,
+      "hour": 5e-8
+    }
+  ],
+  "qwencloud/qwen-turbo-latest": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 5e-8,
+      "output": 2e-7,
+      "read": 5e-8,
+      "write": 5e-8,
+      "hour": 5e-8
+    }
+  ],
+  "qwencloud/qwen3-next-80b-a3b-instruct": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1.5e-7,
+      "output": 0.0000012,
+      "read": 1.5e-7,
+      "write": 1.5e-7,
+      "hour": 1.5e-7
+    }
+  ],
+  "qwencloud/qwen3-next-80b-a3b-thinking": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1.5e-7,
+      "output": 0.0000012,
+      "read": 1.5e-7,
+      "write": 1.5e-7,
+      "hour": 1.5e-7
+    }
+  ],
+  "qwencloud/qwen3-vl-235b-a22b-instruct": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 4e-7,
+      "output": 0.0000016,
+      "read": 4e-7,
+      "write": 4e-7,
+      "hour": 4e-7
+    }
+  ],
+  "qwencloud/qwen3-vl-235b-a22b-thinking": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 4e-7,
+      "output": 0.000004,
+      "read": 4e-7,
+      "write": 4e-7,
+      "hour": 4e-7
+    }
+  ],
+  "qwencloud/qwen3-vl-32b-instruct": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1.6e-7,
+      "output": 6.4e-7,
+      "read": 1.6e-7,
+      "write": 1.6e-7,
+      "hour": 1.6e-7
+    }
+  ],
+  "qwencloud/qwen3-vl-32b-thinking": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1.6e-7,
+      "output": 0.00000287,
+      "read": 1.6e-7,
+      "write": 1.6e-7,
+      "hour": 1.6e-7
+    }
+  ],
+  "qwencloud/qwen3.7-max": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000025,
+      "output": 0.0000075,
+      "read": 5e-7,
+      "write": 0.000003125,
+      "hour": 0.000003125
+    }
+  ],
+  "qwencloud/qwen3.7-max-2026-06-08": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000025,
+      "output": 0.0000075,
+      "read": 5e-7,
+      "write": 0.000003125,
+      "hour": 0.000003125
+    }
+  ],
+  "qwencloud/qwen3.7-max-2026-05-20": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000025,
+      "output": 0.0000075,
+      "read": 5e-7,
+      "write": 0.000003125,
+      "hour": 0.000003125
+    }
+  ],
+  "qwencloud/qwen3.8-max": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000002,
+      "output": 0.000006,
+      "read": 2.5e-7,
+      "write": 0.000002,
+      "hour": 0.000002
+    }
+  ],
+  "qwencloud/qwq-plus": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 8e-7,
+      "output": 0.0000024,
+      "read": 8e-7,
+      "write": 8e-7,
+      "hour": 8e-7
+    }
+  ],
+  "qwen_ai_platform/deepseek-v4-flash": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 2e-7,
+      "output": 4e-7,
+      "read": 4e-8,
+      "write": 2e-7,
+      "hour": 2e-7
+    }
+  ],
+  "qwen_ai_platform/deepseek-v4-flash-0731": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 4.24e-7,
+      "output": 0.000001272,
+      "read": 4.24e-8,
+      "write": 4.24e-7,
+      "hour": 4.24e-7
+    }
+  ],
+  "qwen_ai_platform/deepseek-v4-pro": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000024,
+      "output": 0.0000048,
+      "read": 2e-7,
+      "write": 0.0000024,
+      "hour": 0.0000024
+    }
+  ],
+  "qwen_ai_platform/deepseek-v4-pro-0813": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000001272,
+      "output": 0.000003816,
+      "read": 1.272e-7,
+      "write": 0.000001272,
+      "hour": 0.000001272
+    }
+  ],
+  "qwen_ai_platform/deepseek-v4.1-flash": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 2.83e-7,
+      "output": 0.000001131,
+      "read": 5.66e-9,
+      "write": 2.83e-7,
+      "hour": 2.83e-7
+    }
+  ],
+  "qwen_ai_platform/deepseek-v4.1-flash-1017": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 2.83e-7,
+      "output": 0.000001131,
+      "read": 5.66e-9,
+      "write": 2.83e-7,
+      "hour": 2.83e-7
+    }
+  ],
+  "qwen_ai_platform/glm-5.2": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000011,
+      "output": 0.000003851,
+      "read": 2.75e-7,
+      "write": 0.0000011,
+      "hour": 0.0000011
+    }
+  ],
+  "qwen_ai_platform/glm-5.3": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000001131,
+      "output": 0.000003957,
+      "read": 2.8275e-7,
+      "write": 0.000001131,
+      "hour": 0.000001131
+    }
+  ],
+  "qwen_ai_platform/glm-5.2-fast-preview": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000022,
+      "output": 0.000007702,
+      "read": 5.5e-7,
+      "write": 0.0000022,
+      "hour": 0.0000022
+    }
+  ],
+  "qwen_ai_platform/kimi-k2.7-code": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 8.94e-7,
+      "output": 0.000003713,
+      "read": 1.788e-7,
+      "write": 0.0000011175,
+      "hour": 0.0000011175
+    }
+  ],
+  "qwen_ai_platform/kimi-k3": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000002827,
+      "output": 0.000014133,
+      "read": 2.827e-7,
+      "write": 0.000002827,
+      "hour": 0.000005654
+    }
+  ],
+  "qwen_ai_platform/kimi-k3.1-pro": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000001837,
+      "output": 0.000009611,
+      "read": 1.84e-7,
+      "write": 0.000001837,
+      "hour": 0.000003674
+    }
+  ],
+  "qwen_ai_platform/kimi-k2.6": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 8.939e-7,
+      "output": 0.0000037131,
+      "read": 1.7878e-7,
+      "write": 0.00000111738,
+      "hour": 0.00000111738
+    }
+  ],
+  "qwen_ai_platform/kimi-k2.5": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 5.74e-7,
+      "output": 0.000003011,
+      "read": 1.148e-7,
+      "write": 7.175e-7,
+      "hour": 7.175e-7
+    }
+  ],
+  "qwen_ai_platform/qwen-coder": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 3e-7,
+      "output": 0.0000015,
+      "read": 3e-7,
+      "write": 3e-7,
+      "hour": 3e-7
+    }
+  ],
+  "qwen_ai_platform/qwen-max": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 3.45e-7,
+      "output": 0.000001377,
+      "read": 6.9e-8,
+      "write": 3.45e-7,
+      "hour": 3.45e-7
+    }
+  ],
+  "qwen_ai_platform/qwen-plus-2025-01-25": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1.15e-7,
+      "output": 2.87e-7,
+      "read": 1.15e-7,
+      "write": 1.15e-7,
+      "hour": 1.15e-7
+    }
+  ],
+  "qwen_ai_platform/qwen-plus-2025-04-28": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1.15e-7,
+      "output": 2.87e-7,
+      "read": 1.15e-7,
+      "write": 1.15e-7,
+      "hour": 1.15e-7
+    }
+  ],
+  "qwen_ai_platform/qwen-plus-2025-07-14": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1.15e-7,
+      "output": 2.87e-7,
+      "read": 1.15e-7,
+      "write": 1.15e-7,
+      "hour": 1.15e-7
+    }
+  ],
+  "qwen_ai_platform/qwen-turbo": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 5e-8,
+      "output": 2e-7,
+      "read": 5e-8,
+      "write": 5e-8,
+      "hour": 5e-8
+    }
+  ],
+  "qwen_ai_platform/qwen-turbo-2024-11-01": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 5e-8,
+      "output": 2e-7,
+      "read": 5e-8,
+      "write": 5e-8,
+      "hour": 5e-8
+    }
+  ],
+  "qwen_ai_platform/qwen-turbo-2025-04-28": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 5e-8,
+      "output": 2e-7,
+      "read": 5e-8,
+      "write": 5e-8,
+      "hour": 5e-8
+    }
+  ],
+  "qwen_ai_platform/qwen-turbo-latest": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 5e-8,
+      "output": 2e-7,
+      "read": 5e-8,
+      "write": 5e-8,
+      "hour": 5e-8
+    }
+  ],
+  "qwen_ai_platform/qwen3-next-80b-a3b-instruct": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1.5e-7,
+      "output": 0.0000012,
+      "read": 1.5e-7,
+      "write": 1.5e-7,
+      "hour": 1.5e-7
+    }
+  ],
+  "qwen_ai_platform/qwen3-next-80b-a3b-thinking": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1.5e-7,
+      "output": 0.0000012,
+      "read": 1.5e-7,
+      "write": 1.5e-7,
+      "hour": 1.5e-7
+    }
+  ],
+  "qwen_ai_platform/qwen3-vl-235b-a22b-instruct": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 4e-7,
+      "output": 0.0000016,
+      "read": 4e-7,
+      "write": 4e-7,
+      "hour": 4e-7
+    }
+  ],
+  "qwen_ai_platform/qwen3-vl-235b-a22b-thinking": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 4e-7,
+      "output": 0.000004,
+      "read": 4e-7,
+      "write": 4e-7,
+      "hour": 4e-7
+    }
+  ],
+  "qwen_ai_platform/qwen3-vl-32b-instruct": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1.6e-7,
+      "output": 6.4e-7,
+      "read": 1.6e-7,
+      "write": 1.6e-7,
+      "hour": 1.6e-7
+    }
+  ],
+  "qwen_ai_platform/qwen3-vl-32b-thinking": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1.6e-7,
+      "output": 0.00000287,
+      "read": 1.6e-7,
+      "write": 1.6e-7,
+      "hour": 1.6e-7
+    }
+  ],
+  "qwen_ai_platform/qwen3.7-max": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00000165,
+      "output": 0.000004951,
+      "read": 3.3e-7,
+      "write": 0.0000020625,
+      "hour": 0.0000020625
+    }
+  ],
+  "qwen_ai_platform/qwen3.7-max-2026-06-08": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00000165,
+      "output": 0.000004951,
+      "read": 3.3e-7,
+      "write": 0.0000020625,
+      "hour": 0.0000020625
+    }
+  ],
+  "qwen_ai_platform/qwen3.7-max-2026-05-20": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00000165,
+      "output": 0.000004951,
+      "read": 3.3e-7,
+      "write": 0.0000020625,
+      "hour": 0.0000020625
+    }
+  ],
+  "qwen_ai_platform/qwen3.8-max": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000002,
+      "output": 0.000006,
+      "read": 2.5e-7,
+      "write": 0.000002,
+      "hour": 0.000002
+    }
+  ],
+  "qwen_ai_platform/qwen3.8-flash": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1.5e-7,
+      "output": 4.7e-7,
+      "read": 1.6e-8,
+      "write": 2e-7,
+      "hour": 2e-7
+    }
+  ],
+  "qwen_ai_platform/qwen3.8-omni-flash": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1.13e-7,
+      "output": 3.82e-7,
+      "read": 1.4e-8,
+      "write": 1.13e-7,
+      "hour": 1.13e-7
+    }
+  ],
+  "qwen_ai_platform/qwq-plus": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 8e-7,
+      "output": 0.0000024,
+      "read": 8e-7,
+      "write": 8e-7,
+      "hour": 8e-7
+    }
+  ],
+  "deepseek-v3-2-251201": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0,
+      "output": 0,
+      "read": 0,
+      "write": 0,
+      "hour": 0
+    }
+  ],
+  "glm-4-7-251222": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0,
+      "output": 0,
+      "read": 0,
+      "write": 0,
+      "hour": 0
+    }
+  ],
+  "kimi-k2-thinking-251104": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0,
+      "output": 0,
+      "read": 0,
+      "write": 0,
+      "hour": 0
+    }
+  ],
+  "gemini-2.5-flash": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 3e-7,
+      "output": 0.0000025,
+      "read": 3e-8,
+      "write": 3e-7,
+      "hour": 3e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 5.4e-7,
+      "output": 0.0000045,
+      "read": 5.4e-8,
+      "write": 5.4e-7,
+      "hour": 5.4e-7
+    }
+  ],
+  "gemini-3.1-flash-lite-preview": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 2.5e-7,
+      "output": 0.0000015,
+      "read": 2.5e-8,
+      "write": 2.5e-7,
+      "hour": 2.5e-7
+    }
+  ],
+  "gemini-3.1-flash-lite": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 2.5e-7,
+      "output": 0.0000015,
+      "read": 2.5e-8,
+      "write": 2.5e-7,
+      "hour": 2.5e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 4.5e-7,
+      "output": 0.0000027,
+      "read": 4.5e-8,
+      "write": 4.5e-7,
+      "hour": 4.5e-7
+    }
+  ],
+  "gemini-3.5-flash-lite": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 3e-7,
+      "output": 0.0000025,
+      "read": 3e-8,
+      "write": 3e-7,
+      "hour": 3e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 5.4e-7,
+      "output": 0.0000045,
+      "read": 5.4e-8,
+      "write": 5.4e-7,
+      "hour": 5.4e-7
+    }
+  ],
+  "gemini-2.5-flash-lite": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1e-7,
+      "output": 4e-7,
+      "read": 1e-8,
+      "write": 1e-7,
+      "hour": 1e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 1.8e-7,
+      "output": 7.2e-7,
+      "read": 1.8e-8,
+      "write": 1.8e-7,
+      "hour": 1.8e-7
+    }
+  ],
+  "gemini-2.5-flash-lite-preview-09-2025": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1e-7,
+      "output": 4e-7,
+      "read": 1e-8,
+      "write": 1e-7,
+      "hour": 1e-7
+    }
+  ],
+  "gemini-2.5-flash-preview-09-2025": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 3e-7,
+      "output": 0.0000025,
+      "read": 3e-8,
+      "write": 3e-7,
+      "hour": 3e-7
+    }
+  ],
+  "gemini-2.5-pro": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00000125,
+      "output": 0.00001,
+      "read": 1.25e-7,
+      "write": 0.00000125,
+      "hour": 0.00000125
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.00000225,
+      "output": 0.000018,
+      "read": 2.25e-7,
+      "write": 0.00000225,
+      "hour": 0.00000225
+    },
+    {
+      "threshold": 200000,
+      "speed": "standard",
+      "input": 0.0000025,
+      "output": 0.000015,
+      "read": 2.5e-7,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    },
+    {
+      "threshold": 200000,
+      "speed": "fast",
+      "input": 0.0000045,
+      "output": 0.000027,
+      "read": 4.5e-7,
+      "write": 0.0000045,
+      "hour": 0.0000045
+    }
+  ],
+  "gemini-3.1-pro-preview": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000002,
+      "output": 0.000012,
+      "read": 2e-7,
+      "write": 0.000002,
+      "hour": 0.000002
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.0000036,
+      "output": 0.0000216,
+      "read": 3.6e-7,
+      "write": 0.0000036,
+      "hour": 0.0000036
+    },
+    {
+      "threshold": 200000,
+      "speed": "standard",
+      "input": 0.000004,
+      "output": 0.000018,
+      "read": 4e-7,
+      "write": 0.000004,
+      "hour": 0.000004
+    },
+    {
+      "threshold": 200000,
+      "speed": "fast",
+      "input": 0.0000072,
+      "output": 0.0000324,
+      "read": 7.2e-7,
+      "write": 0.0000072,
+      "hour": 0.0000072
+    }
+  ],
+  "gemini-3.1-pro-preview-customtools": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000002,
+      "output": 0.000012,
+      "read": 2e-7,
+      "write": 0.000002,
+      "hour": 0.000002
+    },
+    {
+      "threshold": 200000,
+      "speed": "standard",
+      "input": 0.000004,
+      "output": 0.000018,
+      "read": 4e-7,
+      "write": 0.000004,
+      "hour": 0.000004
+    }
+  ],
+  "gemini-2.5-pro-preview-tts": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000001,
+      "output": 0.00002,
+      "read": 1.25e-7,
+      "write": 0.000001,
+      "hour": 0.000001
+    }
+  ],
+  "gemini-robotics-er-1.5-preview": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 3e-7,
+      "output": 0.0000025,
+      "read": 0,
+      "write": 3e-7,
+      "hour": 3e-7
+    }
+  ],
+  "gemini-2.5-computer-use-preview-10-2025": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00000125,
+      "output": 0.00001,
+      "read": 0.00000125,
+      "write": 0.00000125,
+      "hour": 0.00000125
+    },
+    {
+      "threshold": 200000,
+      "speed": "standard",
+      "input": 0.0000025,
+      "output": 0.000015,
+      "read": 0.0000025,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    }
+  ],
+  "gemini-3-flash-preview": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 5e-7,
+      "output": 0.000003,
+      "read": 5e-8,
+      "write": 5e-7,
+      "hour": 5e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 9e-7,
+      "output": 0.0000054,
+      "read": 9e-8,
+      "write": 9e-7,
+      "hour": 9e-7
+    }
+  ],
+  "gemini-omni-flash-preview": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000015,
+      "output": 0.000009,
+      "read": 0.0000015,
+      "write": 0.0000015,
+      "hour": 0.0000015
+    }
+  ],
+  "gemini-3.5-flash": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000015,
+      "output": 0.000009,
+      "read": 1.5e-7,
+      "write": 0.0000015,
+      "hour": 0.0000015
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.0000027,
+      "output": 0.0000162,
+      "read": 2.7e-7,
+      "write": 0.0000027,
+      "hour": 0.0000027
+    }
+  ],
+  "gemini-3.6-flash": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 7.5e-7,
+      "output": 0.00000375,
+      "read": 7.5e-8,
+      "write": 7.5e-7,
+      "hour": 7.5e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.00000135,
+      "output": 0.00000675,
+      "read": 1.35e-7,
+      "write": 0.00000135,
+      "hour": 0.00000135
+    }
+  ],
+  "gemini-3.7-flash": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 7.5e-7,
+      "output": 0.00000375,
+      "read": 7.5e-8,
+      "write": 7.5e-7,
+      "hour": 7.5e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.00000135,
+      "output": 0.00000675,
+      "read": 1.35e-7,
+      "write": 0.00000135,
+      "hour": 0.00000135
+    }
+  ],
+  "gemini-4-argon": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000004,
+      "output": 0.00002,
+      "read": 2e-7,
+      "write": 0.000004,
+      "hour": 0.000004
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.0000072,
+      "output": 0.000036,
+      "read": 3.6e-7,
+      "write": 0.0000072,
+      "hour": 0.0000072
+    }
+  ],
+  "gemini-4-carbon": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000004,
+      "output": 0.00002,
+      "read": 2e-7,
+      "write": 0.000004,
+      "hour": 0.000004
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.0000072,
+      "output": 0.000036,
+      "read": 3.6e-7,
+      "write": 0.0000072,
+      "hour": 0.0000072
+    }
+  ],
+  "gemini-4-hydrogen": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000015,
+      "output": 0.0000075,
+      "read": 7.5e-8,
+      "write": 0.0000015,
+      "hour": 0.0000015
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.0000027,
+      "output": 0.0000135,
+      "read": 1.35e-7,
+      "write": 0.0000027,
+      "hour": 0.0000027
+    }
+  ],
+  "gemini-4-neon": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000003,
+      "output": 0.000015,
+      "read": 1.5e-7,
+      "write": 0.000003,
+      "hour": 0.000003
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.0000054,
+      "output": 0.000027,
+      "read": 2.7e-7,
+      "write": 0.0000054,
+      "hour": 0.0000054
+    }
+  ],
+  "gemini-3.8-flash": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 7.5e-7,
+      "output": 0.00000375,
+      "read": 7.5e-8,
+      "write": 7.5e-7,
+      "hour": 7.5e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.00000135,
+      "output": 0.00000675,
+      "read": 1.35e-7,
+      "write": 0.00000135,
+      "hour": 0.00000135
+    }
+  ],
+  "gemini-3.8-flash-cyber": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000015,
+      "output": 0.0000075,
+      "read": 1.5e-7,
+      "write": 0.0000015,
+      "hour": 0.0000015
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.0000027,
+      "output": 0.0000135,
+      "read": 2.7e-7,
+      "write": 0.0000027,
+      "hour": 0.0000027
+    }
+  ],
+  "gpt-3.5-turbo": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 5e-7,
+      "output": 0.0000015,
+      "read": 5e-7,
+      "write": 5e-7,
+      "hour": 5e-7
+    }
+  ],
+  "gpt-3.5-turbo-0125": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 5e-7,
+      "output": 0.0000015,
+      "read": 5e-7,
+      "write": 5e-7,
+      "hour": 5e-7
+    }
+  ],
+  "gpt-3.5-turbo-1106": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000001,
+      "output": 0.000002,
+      "read": 0.000001,
+      "write": 0.000001,
+      "hour": 0.000001
+    }
+  ],
+  "gpt-3.5-turbo-16k": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000003,
+      "output": 0.000004,
+      "read": 0.000003,
+      "write": 0.000003,
+      "hour": 0.000003
+    }
+  ],
+  "gpt-4": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00003,
+      "output": 0.00006,
+      "read": 0.00003,
+      "write": 0.00003,
+      "hour": 0.00003
+    }
+  ],
+  "gpt-4-0613": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00003,
+      "output": 0.00006,
+      "read": 0.00003,
+      "write": 0.00003,
+      "hour": 0.00003
+    }
+  ],
+  "gpt-4-1106-preview": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00001,
+      "output": 0.00003,
+      "read": 0.00001,
+      "write": 0.00001,
+      "hour": 0.00001
+    }
+  ],
+  "gpt-4-turbo": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00001,
+      "output": 0.00003,
+      "read": 0.00001,
+      "write": 0.00001,
+      "hour": 0.00001
+    }
+  ],
+  "gpt-4-turbo-2024-04-09": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00001,
+      "output": 0.00003,
+      "read": 0.00001,
+      "write": 0.00001,
+      "hour": 0.00001
+    }
+  ],
+  "gpt-4.1": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000002,
+      "output": 0.000008,
+      "read": 5e-7,
+      "write": 0.000002,
+      "hour": 0.000002
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.0000035,
+      "output": 0.000014,
+      "read": 8.75e-7,
+      "write": 0.0000035,
+      "hour": 0.0000035
+    }
+  ],
+  "gpt-4.1-2025-04-14": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000002,
+      "output": 0.000008,
+      "read": 5e-7,
+      "write": 0.000002,
+      "hour": 0.000002
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.0000035,
+      "output": 0.000014,
+      "read": 8.75e-7,
+      "write": 0.0000035,
+      "hour": 0.0000035
+    }
+  ],
+  "gpt-4.1-mini": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 4e-7,
+      "output": 0.0000016,
+      "read": 1e-7,
+      "write": 4e-7,
+      "hour": 4e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 7e-7,
+      "output": 0.0000028,
+      "read": 1.75e-7,
+      "write": 7e-7,
+      "hour": 7e-7
+    }
+  ],
+  "gpt-4.1-mini-2025-04-14": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 4e-7,
+      "output": 0.0000016,
+      "read": 1e-7,
+      "write": 4e-7,
+      "hour": 4e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 7e-7,
+      "output": 0.0000028,
+      "read": 1.75e-7,
+      "write": 7e-7,
+      "hour": 7e-7
+    }
+  ],
+  "gpt-4.1-nano": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1e-7,
+      "output": 4e-7,
+      "read": 2.5e-8,
+      "write": 1e-7,
+      "hour": 1e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 2e-7,
+      "output": 8e-7,
+      "read": 5e-8,
+      "write": 1.9999999999999996e-7,
+      "hour": 1.9999999999999996e-7
+    }
+  ],
+  "gpt-4.1-nano-2025-04-14": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1e-7,
+      "output": 4e-7,
+      "read": 2.5e-8,
+      "write": 1e-7,
+      "hour": 1e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 2e-7,
+      "output": 8e-7,
+      "read": 5e-8,
+      "write": 1.9999999999999996e-7,
+      "hour": 1.9999999999999996e-7
+    }
+  ],
+  "gpt-4o": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000025,
+      "output": 0.00001,
+      "read": 0.00000125,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.00000425,
+      "output": 0.000017,
+      "read": 0.000002125,
+      "write": 0.00000425,
+      "hour": 0.00000425
+    }
+  ],
+  "gpt-4o-2024-05-13": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000005,
+      "output": 0.000015,
+      "read": 0.000005,
+      "write": 0.000005,
+      "hour": 0.000005
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.00000875,
+      "output": 0.00002625,
+      "read": 0.00000875,
+      "write": 0.00000875,
+      "hour": 0.00000875
+    }
+  ],
+  "gpt-4o-2024-08-06": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000025,
+      "output": 0.00001,
+      "read": 0.00000125,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.00000425,
+      "output": 0.000017,
+      "read": 0.000002125,
+      "write": 0.00000425,
+      "hour": 0.00000425
+    }
+  ],
+  "gpt-4o-2024-11-20": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000025,
+      "output": 0.00001,
+      "read": 0.00000125,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.00000425,
+      "output": 0.000017,
+      "read": 0.000002125,
+      "write": 0.00000425,
+      "hour": 0.00000425
+    }
+  ],
+  "gpt-4o-audio-preview-2024-12-17": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000025,
+      "output": 0.00001,
+      "read": 0.0000025,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    }
+  ],
+  "gpt-4o-audio-preview-2025-06-03": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000025,
+      "output": 0.00001,
+      "read": 0.0000025,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    }
+  ],
+  "gpt-audio": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000025,
+      "output": 0.00001,
+      "read": 0.0000025,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    }
+  ],
+  "gpt-audio-1.5": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000025,
+      "output": 0.00001,
+      "read": 0.0000025,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    }
+  ],
+  "gpt-audio-2025-08-28": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000025,
+      "output": 0.00001,
+      "read": 0.0000025,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    }
+  ],
+  "gpt-audio-mini": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 6e-7,
+      "output": 0.0000024,
+      "read": 6e-7,
+      "write": 6e-7,
+      "hour": 6e-7
+    }
+  ],
+  "gpt-audio-mini-2025-10-06": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 6e-7,
+      "output": 0.0000024,
+      "read": 6e-7,
+      "write": 6e-7,
+      "hour": 6e-7
+    }
+  ],
+  "gpt-audio-mini-2025-12-15": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 6e-7,
+      "output": 0.0000024,
+      "read": 6e-7,
+      "write": 6e-7,
+      "hour": 6e-7
+    }
+  ],
+  "gpt-4o-mini": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1.5e-7,
+      "output": 6e-7,
+      "read": 7.5e-8,
+      "write": 1.5e-7,
+      "hour": 1.5e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 2.5e-7,
+      "output": 0.000001,
+      "read": 1.25e-7,
+      "write": 2.5e-7,
+      "hour": 2.5e-7
+    }
+  ],
+  "gpt-4o-mini-2024-07-18": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1.5e-7,
+      "output": 6e-7,
+      "read": 7.5e-8,
+      "write": 1.5e-7,
+      "hour": 1.5e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 2.5e-7,
+      "output": 0.000001,
+      "read": 1.25e-7,
+      "write": 2.5e-7,
+      "hour": 2.5e-7
+    }
+  ],
+  "gpt-4o-mini-audio-preview-2024-12-17": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1.5e-7,
+      "output": 6e-7,
+      "read": 1.5e-7,
+      "write": 1.5e-7,
+      "hour": 1.5e-7
+    }
+  ],
+  "gpt-4o-mini-search-preview": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1.5e-7,
+      "output": 6e-7,
+      "read": 7.5e-8,
+      "write": 1.5e-7,
+      "hour": 1.5e-7
+    }
+  ],
+  "gpt-4o-mini-search-preview-2025-03-11": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1.5e-7,
+      "output": 6e-7,
+      "read": 7.5e-8,
+      "write": 1.5e-7,
+      "hour": 1.5e-7
+    }
+  ],
+  "gpt-4o-search-preview": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000025,
+      "output": 0.00001,
+      "read": 0.00000125,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    }
+  ],
+  "gpt-4o-search-preview-2025-03-11": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000025,
+      "output": 0.00001,
+      "read": 0.00000125,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    }
+  ],
+  "gpt-5": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00000125,
+      "output": 0.00001,
+      "read": 1.25e-7,
+      "write": 0.00000125,
+      "hour": 0.00000125
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.0000025,
+      "output": 0.00002,
+      "read": 2.5e-7,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    }
+  ],
+  "gpt-5-codex": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00000125,
+      "output": 0.00001,
+      "read": 1.25e-7,
+      "write": 0.00000125,
+      "hour": 0.00000125
+    }
+  ],
+  "gpt-5.1": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00000125,
+      "output": 0.00001,
+      "read": 1.25e-7,
+      "write": 0.00000125,
+      "hour": 0.00000125
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.0000025,
+      "output": 0.00002,
+      "read": 2.5e-7,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    }
+  ],
+  "gpt-5.1-codex-mini": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 2.5e-7,
+      "output": 0.000002,
+      "read": 2.5e-8,
+      "write": 2.5e-7,
+      "hour": 2.5e-7
+    }
+  ],
+  "gpt-5.1-codex-max": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00000125,
+      "output": 0.00001,
+      "read": 1.25e-7,
+      "write": 0.00000125,
+      "hour": 0.00000125
+    }
+  ],
+  "gpt-5.1-codex": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00000125,
+      "output": 0.00001,
+      "read": 1.25e-7,
+      "write": 0.00000125,
+      "hour": 0.00000125
+    }
+  ],
+  "gpt-5.1-chat-latest": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00000125,
+      "output": 0.00001,
+      "read": 1.25e-7,
+      "write": 0.00000125,
+      "hour": 0.00000125
+    }
+  ],
+  "gpt-5.1-2025-11-13": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00000125,
+      "output": 0.00001,
+      "read": 1.25e-7,
+      "write": 0.00000125,
+      "hour": 0.00000125
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.0000025,
+      "output": 0.00002,
+      "read": 2.5e-7,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    }
+  ],
+  "gpt-5.2": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00000175,
+      "output": 0.000014,
+      "read": 1.75e-7,
+      "write": 0.00000175,
+      "hour": 0.00000175
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.0000035,
+      "output": 0.000028,
+      "read": 3.5e-7,
+      "write": 0.0000035,
+      "hour": 0.0000035
+    }
+  ],
+  "gpt-5.2-codex": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00000175,
+      "output": 0.000014,
+      "read": 1.75e-7,
+      "write": 0.00000175,
+      "hour": 0.00000175
+    }
+  ],
+  "gpt-5.2-chat-latest": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00000175,
+      "output": 0.000014,
+      "read": 1.75e-7,
+      "write": 0.00000175,
+      "hour": 0.00000175
+    }
+  ],
+  "gpt-5.2-2025-12-11": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00000175,
+      "output": 0.000014,
+      "read": 1.75e-7,
+      "write": 0.00000175,
+      "hour": 0.00000175
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.0000035,
+      "output": 0.000028,
+      "read": 3.5e-7,
+      "write": 0.0000035,
+      "hour": 0.0000035
+    }
+  ],
+  "gpt-5.2-pro": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000021,
+      "output": 0.000168,
+      "read": 0.000021,
+      "write": 0.000021,
+      "hour": 0.000021
+    }
+  ],
+  "gpt-5.2-pro-2025-12-11": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000021,
+      "output": 0.000168,
+      "read": 0.000021,
+      "write": 0.000021,
+      "hour": 0.000021
+    }
+  ],
+  "gpt-6-astra": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00001,
+      "output": 0.00005,
+      "read": 0.000001,
+      "write": 0.0000125,
+      "hour": 0.0000125
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.00002,
+      "output": 0.0001,
+      "read": 0.000002,
+      "write": 0.000025,
+      "hour": 0.000025
+    },
+    {
+      "threshold": 0,
+      "speed": "ultrafast",
+      "input": 0.00006,
+      "output": 0.0003,
+      "read": 0.000006,
+      "write": 0.000075,
+      "hour": 0.00007500000000000001
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.00002,
+      "output": 0.000075,
+      "read": 0.000002,
+      "write": 0.000025,
+      "hour": 0.000025
+    },
+    {
+      "threshold": 272000,
+      "speed": "fast",
+      "input": 0.00004,
+      "output": 0.00015,
+      "read": 0.000004,
+      "write": 0.00005,
+      "hour": 0.00005
+    },
+    {
+      "threshold": 272000,
+      "speed": "ultrafast",
+      "input": 0.00012,
+      "output": 0.00045,
+      "read": 0.000012,
+      "write": 0.00015,
+      "hour": 0.00015000000000000001
+    }
+  ],
+  "gpt-6-sol": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000002,
+      "output": 0.00001,
+      "read": 2e-7,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.000004,
+      "output": 0.00002,
+      "read": 4e-7,
+      "write": 0.000005,
+      "hour": 0.000005
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.000004,
+      "output": 0.000015,
+      "read": 4e-7,
+      "write": 0.000005,
+      "hour": 0.000005
+    },
+    {
+      "threshold": 272000,
+      "speed": "fast",
+      "input": 0.000008,
+      "output": 0.00003,
+      "read": 8e-7,
+      "write": 0.00001,
+      "hour": 0.00001
+    }
+  ],
+  "gpt-6-luna": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1e-7,
+      "output": 5e-7,
+      "read": 1e-8,
+      "write": 1.25e-7,
+      "hour": 1.25e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 2e-7,
+      "output": 0.000001,
+      "read": 2e-8,
+      "write": 2.5e-7,
+      "hour": 2.5e-7
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 2e-7,
+      "output": 7.5e-7,
+      "read": 2e-8,
+      "write": 2.5e-7,
+      "hour": 2.5e-7
+    },
+    {
+      "threshold": 272000,
+      "speed": "fast",
+      "input": 4e-7,
+      "output": 0.0000015,
+      "read": 4e-8,
+      "write": 5e-7,
+      "hour": 5e-7
+    }
+  ],
+  "gpt-5.6": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000005,
+      "output": 0.00003,
+      "read": 5e-7,
+      "write": 0.00000625,
+      "hour": 0.00000625
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.00001,
+      "output": 0.00006,
+      "read": 0.000001,
+      "write": 0.0000125,
+      "hour": 0.0000125
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.00001,
+      "output": 0.000045,
+      "read": 0.000001,
+      "write": 0.0000125,
+      "hour": 0.0000125
+    },
+    {
+      "threshold": 272000,
+      "speed": "fast",
+      "input": 0.00002,
+      "output": 0.00009,
+      "read": 0.000002,
+      "write": 0.000025,
+      "hour": 0.000025
+    }
+  ],
+  "gpt-5.6-sol": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000005,
+      "output": 0.00003,
+      "read": 5e-7,
+      "write": 0.00000625,
+      "hour": 0.00000625
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.00001,
+      "output": 0.00006,
+      "read": 0.000001,
+      "write": 0.0000125,
+      "hour": 0.0000125
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.00001,
+      "output": 0.000045,
+      "read": 0.000001,
+      "write": 0.0000125,
+      "hour": 0.0000125
+    },
+    {
+      "threshold": 272000,
+      "speed": "fast",
+      "input": 0.00002,
+      "output": 0.00009,
+      "read": 0.000002,
+      "write": 0.000025,
+      "hour": 0.000025
+    }
+  ],
+  "gpt-5.6-terra": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000002,
+      "output": 0.000012,
+      "read": 2e-7,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.000004,
+      "output": 0.000024,
+      "read": 4e-7,
+      "write": 0.000005,
+      "hour": 0.000005
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.000004,
+      "output": 0.000018,
+      "read": 4e-7,
+      "write": 0.000005,
+      "hour": 0.000005
+    },
+    {
+      "threshold": 272000,
+      "speed": "fast",
+      "input": 0.000008,
+      "output": 0.000036,
+      "read": 8e-7,
+      "write": 0.00001,
+      "hour": 0.00001
+    }
+  ],
+  "gpt-5.6-luna": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 2e-7,
+      "output": 0.0000012,
+      "read": 2e-8,
+      "write": 2.5e-7,
+      "hour": 2.5e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 4e-7,
+      "output": 0.0000024,
+      "read": 4e-8,
+      "write": 5e-7,
+      "hour": 5e-7
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 4e-7,
+      "output": 0.0000018,
+      "read": 4e-8,
+      "write": 5e-7,
+      "hour": 5e-7
+    },
+    {
+      "threshold": 272000,
+      "speed": "fast",
+      "input": 8e-7,
+      "output": 0.0000036,
+      "read": 8e-8,
+      "write": 0.000001,
+      "hour": 0.000001
+    }
+  ],
+  "gpt-5.6-cyber": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000125,
+      "output": 0.000075,
+      "read": 0.00000125,
+      "write": 0.000015625,
+      "hour": 0.000015625
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.000025,
+      "output": 0.0001125,
+      "read": 0.0000025,
+      "write": 0.00003125,
+      "hour": 0.00003125
+    }
+  ],
+  "gpt-daybreak-red-latest": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000125,
+      "output": 0.000075,
+      "read": 0.00000125,
+      "write": 0.000015625,
+      "hour": 0.000015625
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.000025,
+      "output": 0.0001125,
+      "read": 0.0000025,
+      "write": 0.00003125,
+      "hour": 0.00003125
+    }
+  ],
+  "gpt-daybreak-blue-latest": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000005,
+      "output": 0.00003,
+      "read": 5e-7,
+      "write": 0.00000625,
+      "hour": 0.00000625
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.00001,
+      "output": 0.000045,
+      "read": 0.000001,
+      "write": 0.0000125,
+      "hour": 0.0000125
+    }
+  ],
+  "gpt-5.5": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000005,
+      "output": 0.00003,
+      "read": 5e-7,
+      "write": 0.000005,
+      "hour": 0.000005
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.0000125,
+      "output": 0.000075,
+      "read": 0.00000125,
+      "write": 0.0000125,
+      "hour": 0.0000125
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.00001,
+      "output": 0.000045,
+      "read": 0.000001,
+      "write": 0.00001,
+      "hour": 0.00001
+    }
+  ],
+  "gpt-5.5-2026-04-23": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000005,
+      "output": 0.00003,
+      "read": 5e-7,
+      "write": 0.000005,
+      "hour": 0.000005
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.0000125,
+      "output": 0.000075,
+      "read": 0.00000125,
+      "write": 0.0000125,
+      "hour": 0.0000125
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.00001,
+      "output": 0.000045,
+      "read": 0.000001,
+      "write": 0.00001,
+      "hour": 0.00001
+    }
+  ],
+  "gpt-5.5-pro": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00003,
+      "output": 0.00018,
+      "read": 0.00003,
+      "write": 0.00003,
+      "hour": 0.00003
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.00006,
+      "output": 0.00027,
+      "read": 0.000059999999999999995,
+      "write": 0.000059999999999999995,
+      "hour": 0.000059999999999999995
+    }
+  ],
+  "gpt-5.5-pro-2026-04-23": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00003,
+      "output": 0.00018,
+      "read": 0.00003,
+      "write": 0.00003,
+      "hour": 0.00003
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.00006,
+      "output": 0.00027,
+      "read": 0.000059999999999999995,
+      "write": 0.000059999999999999995,
+      "hour": 0.000059999999999999995
+    }
+  ],
+  "gpt-5.4": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000025,
+      "output": 0.000015,
+      "read": 2.5e-7,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.000005,
+      "output": 0.00003,
+      "read": 5e-7,
+      "write": 0.000005,
+      "hour": 0.000005
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.000005,
+      "output": 0.0000225,
+      "read": 5e-7,
+      "write": 0.000005,
+      "hour": 0.000005
+    }
+  ],
+  "gpt-5.4-2026-03-05": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000025,
+      "output": 0.000015,
+      "read": 2.5e-7,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.000005,
+      "output": 0.00003,
+      "read": 5e-7,
+      "write": 0.000005,
+      "hour": 0.000005
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.000005,
+      "output": 0.0000225,
+      "read": 5e-7,
+      "write": 0.000005,
+      "hour": 0.000005
+    }
+  ],
+  "gpt-5.4-pro": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00003,
+      "output": 0.00018,
+      "read": 0.00003,
+      "write": 0.00003,
+      "hour": 0.00003
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.00006,
+      "output": 0.00027,
+      "read": 0.000059999999999999995,
+      "write": 0.000059999999999999995,
+      "hour": 0.000059999999999999995
+    }
+  ],
+  "gpt-5.4-pro-2026-03-05": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00003,
+      "output": 0.00018,
+      "read": 0.00003,
+      "write": 0.00003,
+      "hour": 0.00003
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.00006,
+      "output": 0.00027,
+      "read": 0.000059999999999999995,
+      "write": 0.000059999999999999995,
+      "hour": 0.000059999999999999995
+    }
+  ],
+  "gpt-5.4-mini": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 7.5e-7,
+      "output": 0.0000045,
+      "read": 7.5e-8,
+      "write": 7.5e-7,
+      "hour": 7.5e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.0000015,
+      "output": 0.000009,
+      "read": 1.5e-7,
+      "write": 0.0000015000000000000002,
+      "hour": 0.0000015000000000000002
+    }
+  ],
+  "gpt-5.4-mini-2026-03-17": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 7.5e-7,
+      "output": 0.0000045,
+      "read": 7.5e-8,
+      "write": 7.5e-7,
+      "hour": 7.5e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.0000015,
+      "output": 0.000009,
+      "read": 1.5e-7,
+      "write": 0.0000015000000000000002,
+      "hour": 0.0000015000000000000002
+    }
+  ],
+  "gpt-5.4-nano": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 2e-7,
+      "output": 0.00000125,
+      "read": 2e-8,
+      "write": 2e-7,
+      "hour": 2e-7
+    }
+  ],
+  "gpt-5.4-nano-2026-03-17": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 2e-7,
+      "output": 0.00000125,
+      "read": 2e-8,
+      "write": 2e-7,
+      "hour": 2e-7
+    }
+  ],
+  "gpt-5-pro": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000015,
+      "output": 0.00012,
+      "read": 0.000015,
+      "write": 0.000015,
+      "hour": 0.000015
+    }
+  ],
+  "gpt-5-pro-2025-10-06": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000015,
+      "output": 0.00012,
+      "read": 0.000015,
+      "write": 0.000015,
+      "hour": 0.000015
+    }
+  ],
+  "gpt-5-2025-08-07": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00000125,
+      "output": 0.00001,
+      "read": 1.25e-7,
+      "write": 0.00000125,
+      "hour": 0.00000125
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.0000025,
+      "output": 0.00002,
+      "read": 2.5e-7,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    }
+  ],
+  "gpt-5-chat": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00000125,
+      "output": 0.00001,
+      "read": 1.25e-7,
+      "write": 0.00000125,
+      "hour": 0.00000125
+    }
+  ],
+  "gpt-5-chat-latest": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00000125,
+      "output": 0.00001,
+      "read": 1.25e-7,
+      "write": 0.00000125,
+      "hour": 0.00000125
+    }
+  ],
+  "gpt-5.3-codex": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00000175,
+      "output": 0.000014,
+      "read": 1.75e-7,
+      "write": 0.00000175,
+      "hour": 0.00000175
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.0000035,
+      "output": 0.000028,
+      "read": 3.5e-7,
+      "write": 0.0000035,
+      "hour": 0.0000035
+    }
+  ],
+  "gpt-5.3-chat-latest": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00000175,
+      "output": 0.000014,
+      "read": 1.75e-7,
+      "write": 0.00000175,
+      "hour": 0.00000175
+    }
+  ],
+  "gpt-5-mini": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 2.5e-7,
+      "output": 0.000002,
+      "read": 2.5e-8,
+      "write": 2.5e-7,
+      "hour": 2.5e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 4.5e-7,
+      "output": 0.0000036,
+      "read": 4.5e-8,
+      "write": 4.5e-7,
+      "hour": 4.5e-7
+    }
+  ],
+  "gpt-5-mini-2025-08-07": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 2.5e-7,
+      "output": 0.000002,
+      "read": 2.5e-8,
+      "write": 2.5e-7,
+      "hour": 2.5e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 4.5e-7,
+      "output": 0.0000036,
+      "read": 4.5e-8,
+      "write": 4.5e-7,
+      "hour": 4.5e-7
+    }
+  ],
+  "gpt-5-nano": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 5e-8,
+      "output": 4e-7,
+      "read": 5e-9,
+      "write": 5e-8,
+      "hour": 5e-8
+    }
+  ],
+  "gpt-5-nano-2025-08-07": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 5e-8,
+      "output": 4e-7,
+      "read": 5e-9,
+      "write": 5e-8,
+      "hour": 5e-8
+    }
+  ],
+  "o1": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000015,
+      "output": 0.00006,
+      "read": 0.0000075,
+      "write": 0.000015,
+      "hour": 0.000015
+    }
+  ],
+  "o1-2024-12-17": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000015,
+      "output": 0.00006,
+      "read": 0.0000075,
+      "write": 0.000015,
+      "hour": 0.000015
+    }
+  ],
+  "o1-pro": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00015,
+      "output": 0.0006,
+      "read": 0.00015,
+      "write": 0.00015,
+      "hour": 0.00015
+    }
+  ],
+  "o1-pro-2025-03-19": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00015,
+      "output": 0.0006,
+      "read": 0.00015,
+      "write": 0.00015,
+      "hour": 0.00015
+    }
+  ],
+  "o3": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000002,
+      "output": 0.000008,
+      "read": 5e-7,
+      "write": 0.000002,
+      "hour": 0.000002
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.0000035,
+      "output": 0.000014,
+      "read": 8.75e-7,
+      "write": 0.0000035,
+      "hour": 0.0000035
+    }
+  ],
+  "o3-deep-research": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00001,
+      "output": 0.00004,
+      "read": 0.0000025,
+      "write": 0.00001,
+      "hour": 0.00001
+    }
+  ],
+  "o3-deep-research-2025-06-26": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00001,
+      "output": 0.00004,
+      "read": 0.0000025,
+      "write": 0.00001,
+      "hour": 0.00001
+    }
+  ],
+  "o3-2025-04-16": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000002,
+      "output": 0.000008,
+      "read": 5e-7,
+      "write": 0.000002,
+      "hour": 0.000002
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.0000035,
+      "output": 0.000014,
+      "read": 8.75e-7,
+      "write": 0.0000035,
+      "hour": 0.0000035
+    }
+  ],
+  "o3-mini": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000011,
+      "output": 0.0000044,
+      "read": 5.5e-7,
+      "write": 0.0000011,
+      "hour": 0.0000011
+    }
+  ],
+  "o3-mini-2025-01-31": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000011,
+      "output": 0.0000044,
+      "read": 5.5e-7,
+      "write": 0.0000011,
+      "hour": 0.0000011
+    }
+  ],
+  "o3-pro": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00002,
+      "output": 0.00008,
+      "read": 0.00002,
+      "write": 0.00002,
+      "hour": 0.00002
+    }
+  ],
+  "o3-pro-2025-06-10": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00002,
+      "output": 0.00008,
+      "read": 0.00002,
+      "write": 0.00002,
+      "hour": 0.00002
+    }
+  ],
+  "o4-mini": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000011,
+      "output": 0.0000044,
+      "read": 2.75e-7,
+      "write": 0.0000011,
+      "hour": 0.0000011
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.000002,
+      "output": 0.000008,
+      "read": 5e-7,
+      "write": 0.000002,
+      "hour": 0.000002
+    }
+  ],
+  "o4-mini-deep-research": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000002,
+      "output": 0.000008,
+      "read": 5e-7,
+      "write": 0.000002,
+      "hour": 0.000002
+    }
+  ],
+  "o4-mini-deep-research-2025-06-26": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000002,
+      "output": 0.000008,
+      "read": 5e-7,
+      "write": 0.000002,
+      "hour": 0.000002
+    }
+  ],
+  "o4-mini-2025-04-16": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000011,
+      "output": 0.0000044,
+      "read": 2.75e-7,
+      "write": 0.0000011,
+      "hour": 0.0000011
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.000002,
+      "output": 0.000008,
+      "read": 5e-7,
+      "write": 0.000002,
+      "hour": 0.000002
+    }
+  ],
+  "qwen.qwen3-coder-480b-a35b-v1:0": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 4.5e-7,
+      "output": 0.0000018,
+      "read": 4.5e-7,
+      "write": 4.5e-7,
+      "hour": 4.5e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 7.875e-7,
+      "output": 0.00000315,
+      "read": 7.875e-7,
+      "write": 7.875e-7,
+      "hour": 7.875e-7
+    }
+  ],
+  "qwen.qwen3-235b-a22b-2507-v1:0": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 2.2e-7,
+      "output": 8.8e-7,
+      "read": 2.2e-7,
+      "write": 2.2e-7,
+      "hour": 2.2e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 3.85e-7,
+      "output": 0.00000154,
+      "read": 3.85e-7,
+      "write": 3.85e-7,
+      "hour": 3.85e-7
+    }
+  ],
+  "qwen.qwen3-coder-30b-a3b-v1:0": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1.5e-7,
+      "output": 6e-7,
+      "read": 1.5e-7,
+      "write": 1.5e-7,
+      "hour": 1.5e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 2.625e-7,
+      "output": 0.00000105,
+      "read": 2.625e-7,
+      "write": 2.625e-7,
+      "hour": 2.625e-7
+    }
+  ],
+  "qwen.qwen3-32b-v1:0": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1.5e-7,
+      "output": 6e-7,
+      "read": 1.5e-7,
+      "write": 1.5e-7,
+      "hour": 1.5e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 2.625e-7,
+      "output": 0.00000105,
+      "read": 2.625e-7,
+      "write": 2.625e-7,
+      "hour": 2.625e-7
+    }
+  ],
+  "qwen.qwen3-next-80b-a3b": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1.4e-7,
+      "output": 0.0000012,
+      "read": 1.4e-7,
+      "write": 1.4e-7,
+      "hour": 1.4e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 2.6e-7,
+      "output": 0.0000021,
+      "read": 2.6e-7,
+      "write": 2.6e-7,
+      "hour": 2.6e-7
+    }
+  ],
+  "qwen.qwen3-vl-235b-a22b": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 5.3e-7,
+      "output": 0.00000266,
+      "read": 5.3e-7,
+      "write": 5.3e-7,
+      "hour": 5.3e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 9.3e-7,
+      "output": 0.00000466,
+      "read": 9.300000000000001e-7,
+      "write": 9.300000000000001e-7,
+      "hour": 9.300000000000001e-7
+    }
+  ],
+  "qwen.qwen3-coder-next": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 5e-7,
+      "output": 0.0000012,
+      "read": 5e-7,
+      "write": 5e-7,
+      "hour": 5e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 8.75e-7,
+      "output": 0.0000021,
+      "read": 8.75e-7,
+      "write": 8.75e-7,
+      "hour": 8.75e-7
+    }
+  ],
+  "gpt-5-search-api": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00000125,
+      "output": 0.00001,
+      "read": 1.25e-7,
+      "write": 0.00000125,
+      "hour": 0.00000125
+    }
+  ],
+  "gpt-5-search-api-2025-10-14": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00000125,
+      "output": 0.00001,
+      "read": 1.25e-7,
+      "write": 0.00000125,
+      "hour": 0.00000125
+    }
+  ],
+  "gemini-flash-latest": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 7.5e-7,
+      "output": 0.00000375,
+      "read": 7.5e-8,
+      "write": 7.5e-7,
+      "hour": 7.5e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.00000135,
+      "output": 0.00000675,
+      "read": 1.35e-7,
+      "write": 0.00000135,
+      "hour": 0.00000135
+    }
+  ],
+  "gemini-flash-lite-latest": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 3e-7,
+      "output": 0.0000025,
+      "read": 3e-8,
+      "write": 3e-7,
+      "hour": 3e-7
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 5.4e-7,
+      "output": 0.0000045,
+      "read": 5e-8,
+      "write": 5.4e-7,
+      "hour": 5.4e-7
+    }
+  ],
+  "gemini-pro-latest": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000002,
+      "output": 0.000012,
+      "read": 2e-7,
+      "write": 0.000002,
+      "hour": 0.000002
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.0000036,
+      "output": 0.0000216,
+      "read": 3.6e-7,
+      "write": 0.0000036,
+      "hour": 0.0000036
+    },
+    {
+      "threshold": 200000,
+      "speed": "standard",
+      "input": 0.000004,
+      "output": 0.000018,
+      "read": 4e-7,
+      "write": 0.000004,
+      "hour": 0.000004
+    },
+    {
+      "threshold": 200000,
+      "speed": "fast",
+      "input": 0.0000072,
+      "output": 0.0000324,
+      "read": 7.2e-7,
+      "write": 0.0000072,
+      "hour": 0.0000072
+    }
+  ],
+  "gemini-exp-1206": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 3e-7,
+      "output": 0.0000025,
+      "read": 3e-8,
+      "write": 3e-7,
+      "hour": 3e-7
+    }
+  ],
+  "deepseek-flash": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 3e-7,
+      "output": 0.0000012,
+      "read": 6e-9,
+      "write": 0,
+      "hour": 0
+    }
+  ],
+  "deepseek-v4-flash": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 3e-7,
+      "output": 0.0000012,
+      "read": 6e-9,
+      "write": 0,
+      "hour": 0
+    }
+  ],
+  "deepseek-v4-flash-vision-exp": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 3e-7,
+      "output": 0.0000012,
+      "read": 6e-9,
+      "write": 0,
+      "hour": 0
+    }
+  ],
+  "deepseek-v4-pro": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00000132,
+      "output": 0.00000396,
+      "read": 4.4e-8,
+      "write": 0,
+      "hour": 0
+    }
+  ],
+  "claude-mythos-5": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00001,
+      "output": 0.00005,
+      "read": 0.000001,
+      "write": 0.0000125,
+      "hour": 0.00002
+    }
+  ],
+  "claude-mythos-5-1": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00001,
+      "output": 0.00005,
+      "read": 2.5e-7,
+      "write": 0.0000125,
+      "hour": 0.00002
+    }
+  ],
+  "claude-mythos-5-2": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000008,
+      "output": 0.00004,
+      "read": 2e-7,
+      "write": 0.00001,
+      "hour": 0.000016
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.000016,
+      "output": 0.00008,
+      "read": 4e-7,
+      "write": 0.00002,
+      "hour": 0.000032
+    }
+  ],
+  "claude-mythos-preview": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00001,
+      "output": 0.00005,
+      "read": 0.000001,
+      "write": 0.0000125,
+      "hour": 0.00002
+    }
+  ],
+  "gpt-5.5-cyber": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000125,
+      "output": 0.000075,
+      "read": 0.00000125,
+      "write": 0.0000125,
+      "hour": 0.0000125
+    }
+  ],
+  "gpt-5.5-cyber-preview": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000125,
+      "output": 0.000075,
+      "read": 0.00000125,
+      "write": 0.0000125,
+      "hour": 0.0000125
+    }
+  ],
+  "gpt-rosalind-research": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000005,
+      "output": 0.000025,
+      "read": 5e-7,
+      "write": 0.000005,
+      "hour": 0.000005
+    }
+  ],
+  "gpt-6.1-sol": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000002,
+      "output": 0.00001,
+      "read": 1e-7,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.000004,
+      "output": 0.00002,
+      "read": 2e-7,
+      "write": 0.000005,
+      "hour": 0.000005
+    },
+    {
+      "threshold": 0,
+      "speed": "ultrafast",
+      "input": 0.000012,
+      "output": 0.00006,
+      "read": 6e-7,
+      "write": 0.000015,
+      "hour": 0.000015000000000000004
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.000004,
+      "output": 0.000015,
+      "read": 2e-7,
+      "write": 0.000005,
+      "hour": 0.000005
+    },
+    {
+      "threshold": 272000,
+      "speed": "fast",
+      "input": 0.000008,
+      "output": 0.00003,
+      "read": 4e-7,
+      "write": 0.00001,
+      "hour": 0.00001
+    },
+    {
+      "threshold": 272000,
+      "speed": "ultrafast",
+      "input": 0.000024,
+      "output": 0.00009,
+      "read": 0.0000012,
+      "write": 0.00003,
+      "hour": 0.000030000000000000008
+    }
+  ],
+  "claude-haiku-5-5": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1e-7,
+      "output": 5e-7,
+      "read": 1e-8,
+      "write": 1.25e-7,
+      "hour": 2e-7
+    },
+    {
+      "threshold": 100000,
+      "speed": "standard",
+      "input": 5e-7,
+      "output": 0.0000025,
+      "read": 5e-8,
+      "write": 6.25e-7,
+      "hour": 0.000001
+    }
+  ],
+  "gpt-rosalind-discovery": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000005,
+      "output": 0.000025,
+      "read": 5e-7,
+      "write": 0.000005,
+      "hour": 0.000005
+    }
+  ],
+  "gemini-robotics-er-2-preview": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000001,
+      "output": 0.000005,
+      "read": 1e-7,
+      "write": 0.000001,
+      "hour": 0.000001
+    }
+  ],
+  "gpt-6.1-terra": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000001,
+      "output": 0.000005,
+      "read": 5e-8,
+      "write": 0.00000125,
+      "hour": 0.00000125
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.000002,
+      "output": 0.00001,
+      "read": 1e-7,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.000002,
+      "output": 0.0000075,
+      "read": 1e-7,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    },
+    {
+      "threshold": 272000,
+      "speed": "fast",
+      "input": 0.000004,
+      "output": 0.000015,
+      "read": 2e-7,
+      "write": 0.000005,
+      "hour": 0.000005
+    }
+  ],
+  "gpt-6-rosalind": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00001,
+      "output": 0.00005,
+      "read": 0.000001,
+      "write": 0.0000125,
+      "hour": 0.0000125
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.00002,
+      "output": 0.000075,
+      "read": 0.000002,
+      "write": 0.000025,
+      "hour": 0.000025
+    }
+  ],
+  "gpt-6-cyber": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00002,
+      "output": 0.0001,
+      "read": 0.000002,
+      "write": 0.000025,
+      "hour": 0.000025
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.00004,
+      "output": 0.00015,
+      "read": 0.000004,
+      "write": 0.00005,
+      "hour": 0.00005
+    }
+  ],
+  "gpt-6-astra-law": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00001,
+      "output": 0.00005,
+      "read": 0.000001,
+      "write": 0.00001,
+      "hour": 0.00001
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.00002,
+      "output": 0.000075,
+      "read": 0.000002,
+      "write": 0.00002,
+      "hour": 0.00002
+    }
+  ],
+  "claude-fable-5-2": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000008,
+      "output": 0.00004,
+      "read": 2e-7,
+      "write": 0.00001,
+      "hour": 0.000016
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.000016,
+      "output": 0.00008,
+      "read": 4e-7,
+      "write": 0.00002,
+      "hour": 0.000032
+    }
+  ],
+  "gpt-6.3-astra": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000008,
+      "output": 0.00004,
+      "read": 4e-7,
+      "write": 0.00001,
+      "hour": 0.00001
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.000016,
+      "output": 0.00008,
+      "read": 8e-7,
+      "write": 0.00002,
+      "hour": 0.00002
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.000016,
+      "output": 0.00006,
+      "read": 8e-7,
+      "write": 0.00002,
+      "hour": 0.00002
+    },
+    {
+      "threshold": 272000,
+      "speed": "fast",
+      "input": 0.000032,
+      "output": 0.00012,
+      "read": 0.0000016,
+      "write": 0.00004,
+      "hour": 0.00004
+    }
+  ],
+  "gpt-6.2-astra": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000008,
+      "output": 0.00004,
+      "read": 4e-7,
+      "write": 0.00001,
+      "hour": 0.00001
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.000016,
+      "output": 0.00008,
+      "read": 8e-7,
+      "write": 0.00002,
+      "hour": 0.00002
+    },
+    {
+      "threshold": 0,
+      "speed": "ultrafast",
+      "input": 0.000024,
+      "output": 0.00012,
+      "read": 0.0000012,
+      "write": 0.00003,
+      "hour": 0.000030000000000000008
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.000016,
+      "output": 0.00006,
+      "read": 8e-7,
+      "write": 0.00002,
+      "hour": 0.00002
+    },
+    {
+      "threshold": 272000,
+      "speed": "fast",
+      "input": 0.000032,
+      "output": 0.00012,
+      "read": 0.0000016,
+      "write": 0.00004,
+      "hour": 0.00004
+    },
+    {
+      "threshold": 272000,
+      "speed": "ultrafast",
+      "input": 0.000048,
+      "output": 0.00018,
+      "read": 0.0000024,
+      "write": 0.00006,
+      "hour": 0.000060000000000000015
+    }
+  ],
+  "gpt-6.2-sol": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000002,
+      "output": 0.00001,
+      "read": 1e-7,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.000004,
+      "output": 0.00002,
+      "read": 2e-7,
+      "write": 0.000005,
+      "hour": 0.000005
+    },
+    {
+      "threshold": 0,
+      "speed": "ultrafast",
+      "input": 0.000006,
+      "output": 0.00003,
+      "read": 3e-7,
+      "write": 0.0000075,
+      "hour": 0.000007500000000000002
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.000004,
+      "output": 0.000015,
+      "read": 2e-7,
+      "write": 0.000005,
+      "hour": 0.000005
+    },
+    {
+      "threshold": 272000,
+      "speed": "fast",
+      "input": 0.000008,
+      "output": 0.00003,
+      "read": 4e-7,
+      "write": 0.00001,
+      "hour": 0.00001
+    },
+    {
+      "threshold": 272000,
+      "speed": "ultrafast",
+      "input": 0.000012,
+      "output": 0.000045,
+      "read": 6e-7,
+      "write": 0.000015,
+      "hour": 0.000015000000000000004
+    }
+  ],
+  "gpt-6.2-astra-law": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000008,
+      "output": 0.00004,
+      "read": 4e-7,
+      "write": 0.00001,
+      "hour": 0.00001
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.000016,
+      "output": 0.00006,
+      "read": 8e-7,
+      "write": 0.00002,
+      "hour": 0.00002
+    }
+  ],
+  "gpt-6.2-astra-healthcare": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000008,
+      "output": 0.00004,
+      "read": 4e-7,
+      "write": 0.00001,
+      "hour": 0.00001
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.000016,
+      "output": 0.00008,
+      "read": 8e-7,
+      "write": 0.00002,
+      "hour": 0.00002
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.000016,
+      "output": 0.00006,
+      "read": 8e-7,
+      "write": 0.00002,
+      "hour": 0.00002
+    },
+    {
+      "threshold": 272000,
+      "speed": "fast",
+      "input": 0.000032,
+      "output": 0.00012,
+      "read": 0.0000016,
+      "write": 0.00004,
+      "hour": 0.00004
+    }
+  ],
+  "gpt-6.2-sol-healthcare": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000002,
+      "output": 0.00001,
+      "read": 1e-7,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.000004,
+      "output": 0.00002,
+      "read": 2e-7,
+      "write": 0.000005,
+      "hour": 0.000005
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.000004,
+      "output": 0.000015,
+      "read": 2e-7,
+      "write": 0.000005,
+      "hour": 0.000005
+    },
+    {
+      "threshold": 272000,
+      "speed": "fast",
+      "input": 0.000008,
+      "output": 0.00003,
+      "read": 4e-7,
+      "write": 0.00001,
+      "hour": 0.00001
+    }
+  ],
+  "gpt-6-astra-healthcare": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00001,
+      "output": 0.00005,
+      "read": 0.000001,
+      "write": 0.00001,
+      "hour": 0.00001
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.00002,
+      "output": 0.0001,
+      "read": 0.000002,
+      "write": 0.00002,
+      "hour": 0.00002
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.00002,
+      "output": 0.000075,
+      "read": 0.000002,
+      "write": 0.00002,
+      "hour": 0.00002
+    },
+    {
+      "threshold": 272000,
+      "speed": "fast",
+      "input": 0.00004,
+      "output": 0.00015,
+      "read": 0.000004,
+      "write": 0.00004,
+      "hour": 0.00004
+    }
+  ],
+  "gpt-6.1-sol-healthcare": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000002,
+      "output": 0.00001,
+      "read": 1e-7,
+      "write": 0.000002,
+      "hour": 0.000002
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.000004,
+      "output": 0.00002,
+      "read": 2e-7,
+      "write": 0.000004,
+      "hour": 0.000004
+    },
+    {
+      "threshold": 272000,
+      "speed": "standard",
+      "input": 0.000004,
+      "output": 0.000015,
+      "read": 2e-7,
+      "write": 0.000004,
+      "hour": 0.000004
+    },
+    {
+      "threshold": 272000,
+      "speed": "fast",
+      "input": 0.000008,
+      "output": 0.00003,
+      "read": 4e-7,
+      "write": 0.000008,
+      "hour": 0.000008
+    }
+  ],
+  "deepseek-v4-flash-0731": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 4.4e-7,
+      "output": 0.00000132,
+      "read": 4.4e-8,
+      "write": 4.4e-7,
+      "hour": 4.4e-7
+    }
+  ],
+  "deepseek-v4-pro-0813": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.00000132,
+      "output": 0.00000396,
+      "read": 1.32e-7,
+      "write": 0.00000132,
+      "hour": 0.00000132
+    }
+  ],
+  "deepseek-v4.1-flash": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 3e-7,
+      "output": 0.0000012,
+      "read": 6e-9,
+      "write": 3e-7,
+      "hour": 3e-7
+    }
+  ],
+  "deepseek-v4.1-flash-1017": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 3e-7,
+      "output": 0.0000012,
+      "read": 6e-9,
+      "write": 3e-7,
+      "hour": 3e-7
+    }
+  ],
+  "qwen3.7-max": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000025,
+      "output": 0.0000075,
+      "read": 5e-7,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    }
+  ],
+  "qwen3.7-max-2026-06-08": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000025,
+      "output": 0.0000075,
+      "read": 5e-7,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    }
+  ],
+  "qwen3.7-max-2026-05-20": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000025,
+      "output": 0.0000075,
+      "read": 5e-7,
+      "write": 0.0000025,
+      "hour": 0.0000025
+    }
+  ],
+  "qwen3.8-max": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000002,
+      "output": 0.000006,
+      "read": 2.5e-7,
+      "write": 0.000002,
+      "hour": 0.000002
+    }
+  ],
+  "qwen3.8-flash": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1.5e-7,
+      "output": 4.7e-7,
+      "read": 1.6e-8,
+      "write": 1.5e-7,
+      "hour": 1.5e-7
+    }
+  ],
+  "qwen3.8-omni-flash": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 1.5e-7,
+      "output": 4.7e-7,
+      "read": 1.6e-8,
+      "write": 1.5e-7,
+      "hour": 1.5e-7
+    }
+  ]
+}

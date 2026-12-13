@@ -3,6 +3,7 @@ import {
   useOrcaChatDeleteHostReason
 } from '@/lib/agent-session/chat-deletion/orca-chat-delete'
 import { isBotGroupMemberSession } from '../../../../../../shared/bots/bot-group'
+import { isProjectlessChatId } from '../../../../../../shared/agent-session/identity/projectless-chat'
 import { isAntigravityReferenceSession } from '../../../../../../shared/agent-session/lifecycle/provider-handles/antigravity-session-origin'
 import type { AiVaultSubagentResumeActions } from './AiVaultSessionSubagents'
 import { useCallback } from 'react'
@@ -140,7 +141,10 @@ export function VaultSessionRow({
           'The transcript source is unavailable.'
         )
   const requestDelete = (): void => onRequestDelete?.(session)
-  const draggable = !resumeDisabled && !onPick
+  const isProjectless = Boolean(
+    session.structuredSession && isProjectlessChatId(session.structuredSession.sessionId)
+  )
+  const draggable = !resumeDisabled && !onPick && !isProjectless
   const detailsTooltip = detailsExpanded
     ? t('auto.components.right.sidebar.AiVaultSessionRow.hideDetails', 'Hide Details')
     : t('auto.components.right.sidebar.AiVaultSessionRow.showDetails', 'Show Details')
@@ -286,6 +290,7 @@ export function VaultSessionRow({
           // The unsaved notice's "open the log" hint needs the button the picker hides.
           onOpenLog={onPick ? undefined : onOpenLog}
           actionsHidden={Boolean(onPick)}
+          projectlessRestore={isProjectless ? (resumeHidden ? false : resumeLabel) : undefined}
         />
       ) : null}
     </div>

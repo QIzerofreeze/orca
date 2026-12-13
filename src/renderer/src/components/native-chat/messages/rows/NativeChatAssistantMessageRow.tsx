@@ -1,3 +1,4 @@
+import { NativeChatTurnUsage } from '../../usage/NativeChatTurnUsage'
 import { useContext } from 'react'
 import { NativeChatInSubagentSheet } from '../../subagents/native-chat-subagent-sheet-context'
 import { cn } from '@/lib/class-names'
@@ -61,6 +62,7 @@ export function NativeChatAssistantMessageRow({
     runtimeContext,
     fork
   } = props
+  const controlsInFlow = latestResponse || !!props.responseUsage
   const { prose, hasImages } = content
   const toolRun = toolRunProps(props, content, run)
   const isSystem = message.role === 'system'
@@ -99,7 +101,7 @@ export function NativeChatAssistantMessageRow({
         NATIVE_CHAT_ROW_LANDING_RING,
         // While an earlier reply's actions show in the gap below, its ring takes them in too.
         showControls &&
-          !latestResponse &&
+          !controlsInFlow &&
           (fork?.pendingItemId === message.id
             ? 'can-hover:after:-bottom-4'
             : 'can-hover:hover:after:-bottom-4 can-hover:has-[:focus-visible]:after:-bottom-4'),
@@ -141,11 +143,20 @@ export function NativeChatAssistantMessageRow({
       {showControls ? (
         <NativeChatAgentControls
           markdown={words}
+          usage={
+            props.responseUsage ? (
+              <NativeChatTurnUsage
+                status={props.responseUsage}
+                words={words}
+                agentName={props.agentName}
+              />
+            ) : undefined
+          }
           messageId={message.role === 'assistant' ? message.id : undefined}
           timestamp={message.timestamp}
           onScrollToTop={scrollToTop}
           action={fork ? <NativeChatForkAction itemId={message.id} fork={fork} /> : null}
-          hoverStrip={!latestResponse}
+          hoverStrip={!controlsInFlow}
           // Where a pointer hovers, an earlier reply's row takes no height: a 16px strip in the block
           // gap below, shown on hover or keyboard focus (or while its fork is pending). It spans the
           // row, so a pointer moving down from anywhere on the reply keeps it shown. Its 24px buttons
@@ -153,9 +164,9 @@ export function NativeChatAssistantMessageRow({
           // rings draw inside them rather than over the reply's last line.
           className={cn(
             'w-fit select-none',
-            !latestResponse &&
+            !controlsInFlow &&
               'can-hover:absolute can-hover:inset-x-0 can-hover:top-full can-hover:h-4 can-hover:w-auto can-hover:[&_button]:ring-inset group-hover:z-10 [.group:has(:focus-visible)_&]:z-10',
-            !latestResponse &&
+            !controlsInFlow &&
               (fork?.pendingItemId === message.id
                 ? 'z-10'
                 : 'transition-opacity can-hover:pointer-events-none can-hover:opacity-0 group-hover:pointer-events-auto group-hover:opacity-100 [.group:has(:focus-visible)_&]:pointer-events-auto [.group:has(:focus-visible)_&]:opacity-100')

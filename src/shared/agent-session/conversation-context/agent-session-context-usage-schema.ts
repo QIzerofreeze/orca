@@ -14,6 +14,42 @@ const WindowTokens = lazyZodSchema(() => z.number().finite().positive())
 const CapturedAt = lazyZodSchema(() => z.number().finite())
 const ModelId = lazyZodSchema(() => z.string().min(1).max(MAX_CONTEXT_MODEL_ID_CHARS))
 
+const TurnModelTokenUsageSchema = lazyZodSchema(() =>
+  z.object({
+    model: ModelId.optional(),
+    totalTokens: z.number().int().positive(),
+    outputTokens: z.number().int().nonnegative(),
+    cachedTokens: z.number().int().nonnegative().optional(),
+    cacheWriteTokens: z.number().int().nonnegative().optional(),
+    hourWriteTokens: z.number().int().nonnegative().optional(),
+    calls: z.number().int().positive().optional()
+  })
+)
+
+const TurnSubagentTokenUsageSchema = lazyZodSchema(() =>
+  z.object({
+    totalTokens: z.number().int().positive(),
+    outputTokens: z.number().int().nonnegative(),
+    cachedTokens: z.number().int().nonnegative().optional(),
+    cacheWriteTokens: z.number().int().nonnegative().optional(),
+    count: z.number().int().positive().optional()
+  })
+)
+
+export const TurnTokenUsageSchema = lazyZodSchema(() =>
+  z.object({
+    totalTokens: z.number().int().positive(),
+    outputTokens: z.number().int().nonnegative(),
+    cachedTokens: z.number().int().nonnegative().optional(),
+    cacheWriteTokens: z.number().int().nonnegative().optional(),
+    hourWriteTokens: z.number().int().nonnegative().optional(),
+    calls: z.number().int().positive().optional(),
+    speed: z.string().min(1).max(64).optional(),
+    model: ModelId.optional(),
+    subagent: TurnSubagentTokenUsageSchema.optional(),
+    models: z.array(TurnModelTokenUsageSchema).max(32).optional()
+  })
+)
 const TokenUsage = lazyZodSchema(() =>
   z.object({
     inputTokens: TokenCount,

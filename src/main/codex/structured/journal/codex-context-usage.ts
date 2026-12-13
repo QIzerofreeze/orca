@@ -1,3 +1,4 @@
+import { CodexTurnTokenUsage } from './codex-turn-token-usage'
 import {
   sameAgentSessionContextUsageFacts,
   type AgentSessionContextUsage
@@ -78,6 +79,7 @@ export class CodexContextUsageTracker {
     identity: AgentJournalItemIdentity
     contextUsage: AgentSessionContextUsage
   }>((left, right) => sameAgentSessionContextUsageFacts(left.contextUsage, right.contextUsage))
+  private readonly spend = new CodexTurnTokenUsage()
   private readonly latestByTurn = new Map<string, AgentSessionContextUsage>()
   private readonly releaseFlush: (() => void) | undefined
   private livePublished = false
@@ -97,6 +99,9 @@ export class CodexContextUsageTracker {
       return
     }
     const identity = resolveCodexContextTurnIdentity(input)
+    if (identity) {
+      this.spend.record(agentJournalItemKey(identity), input.params)
+    }
     if (!identity || contextUsage.used?.kind !== 'report') {
       if (identity) {
         const turnKey = agentJournalItemKey(identity)
@@ -140,6 +145,16 @@ export class CodexContextUsageTracker {
     }
   }
 
+  recordSubagent(input: CodexContextUsageRecordInput & { model?: string }): void {
+    const identity = resolveCodexContextTurnIdentity(input)
+    this.spend.recordSubagent(
+      identity ? agentJournalItemKey(identity) : null,
+      input.threadId,
+      input.params,
+      input.model
+    )
+  }
+
   settledLifecycle(
     sessionId: string,
     turnId: string,
@@ -168,7 +183,14 @@ export class CodexContextUsageTracker {
       return null
     }
     const usage = this.forTurn(sessionId, turnId)
-    return usage ? { ...lifecycle, contextUsage: usage } : lifecycle
+    const turnTokens = this.spend.get(
+      agentJournalItemKey(codexTurnLifecycleIdentity(sessionId, turnId))
+    )
+    return {
+      ...lifecycle,
+      ...(turnTokens ? { turnTokens } : {}),
+      ...(usage ? { contextUsage: usage } : {})
+    }
   }
 
   turnSettledForScope(
@@ -187,6 +209,7 @@ export class CodexContextUsageTracker {
   turnSettled(turnItemId: string, wroteLifecycle: boolean): void {
     const pending = this.throttle.takePending(turnItemId)
     this.latestByTurn.delete(turnItemId)
+    this.spend.forget(turnItemId)
     if (!wroteLifecycle && pending) {
       writeAgentJournalTurnRow(
         this.sink,
@@ -217,6 +240,7 @@ export class CodexContextUsageTracker {
       }
     }
     this.latestByTurn.clear()
+    this.spend.clear()
     this.clearLiveContextUsage()
   }
 

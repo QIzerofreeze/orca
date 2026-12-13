@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { BarChart3, Bot, Check, ChevronDown, Clock, GitPullRequest } from 'lucide-react'
 import { useAppStore } from '../../store'
+import { hasLocalUsageDashboard } from './stats-search'
+import { UsageDashboard } from './dashboard/UsageDashboard'
 import { StatCard } from './StatCard'
 import { ClaudeUsagePane } from './ClaudeUsagePane'
 import { CodexUsagePane } from './CodexUsagePane'
@@ -121,14 +123,18 @@ const LOCAL_STATS_HOST: StatsHost = { target: { kind: 'local' }, name: null }
 export function StatsPane({ host = LOCAL_STATS_HOST }: { host?: StatsHost }): React.JSX.Element {
   return (
     <StatsHostScope host={host}>
-      {(usageSupport, view) => (
-        <StatsPaneContent
-          key={usageHostKey(host.target)}
-          hostName={host.name}
-          usageSupport={usageSupport}
-          view={view}
-        />
-      )}
+      {(usageSupport, view) =>
+        host.target.kind === 'local' && hasLocalUsageDashboard() ? (
+          <UsageDashboard />
+        ) : (
+          <StatsPaneContent
+            key={usageHostKey(host.target)}
+            hostName={host.name}
+            usageSupport={usageSupport}
+            view={view}
+          />
+        )
+      }
     </StatsHostScope>
   )
 }

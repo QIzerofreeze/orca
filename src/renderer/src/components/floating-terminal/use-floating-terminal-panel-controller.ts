@@ -25,6 +25,7 @@ import { useFloatingTerminalShortcutDetails } from './shortcuts/use-floating-ter
 
 export function useFloatingTerminalPanelController({
   open,
+  inline,
   onOpenChange,
   tourInteractionSnapshot
 }: FloatingTerminalPanelProps) {
@@ -46,11 +47,16 @@ export function useFloatingTerminalPanelController({
 
   // New profiles never see Floating Workspace in Settings, so an implicit open must not tour it.
   const tourEligible = useAppStore((state) => isFloatingWorkspaceInSettings(state.settings))
-  useContextualTour('floating-workspace', open && tourEligible, 'floating_workspace_visible', {
-    recordFeatureInteraction: tourInteractionSnapshot?.recordFeatureInteractionForTour ?? false,
-    featureInteractionPersisted: tourInteractionSnapshot?.persisted,
-    wasFeaturePreviouslyInteracted: tourInteractionSnapshot?.wasPreviouslyInteracted
-  })
+  useContextualTour(
+    'floating-workspace',
+    open && !inline && tourEligible,
+    'floating_workspace_visible',
+    {
+      recordFeatureInteraction: tourInteractionSnapshot?.recordFeatureInteractionForTour ?? false,
+      featureInteractionPersisted: tourInteractionSnapshot?.persisted,
+      wasFeaturePreviouslyInteracted: tourInteractionSnapshot?.wasPreviouslyInteracted
+    }
+  )
 
   // Subscribe by array reference so unrelated store writes never scan floating tabs, and skip scanning while open.
   const floatingUnifiedTabs = useAppStore((state) =>

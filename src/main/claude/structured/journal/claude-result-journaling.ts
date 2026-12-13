@@ -15,6 +15,7 @@ import {
   isSettledClaudeResultKind
 } from '../launch/claude-structured-provider-fallback'
 import { claudeTurnEndForResult } from '../turns/claude-turn-lifecycle-item'
+import { claudeSubagentTurnUsageFor } from '../turns/claude-subagent-turn-usage'
 import { claudeFrameParentRef, isRootClaudeFrame } from '../turns/claude-turn-opening'
 import type { ClaudeGoalBackgroundWork } from '../../background-tasks/claude-background-task-tracker'
 import type { ClaudeJournalTranslatorDeps } from './claude-journal-translator-contract'
@@ -73,6 +74,7 @@ export function journalClaudeResult(
   message: Record<string, unknown>,
   observedAt: number
 ): void {
+  const subagentUsage = claudeSubagentTurnUsageFor(turn)
   // Child results can report failures but must never settle the root turn.
   const settlesTurn = isRootClaudeFrame(message)
   const endedTurnScope = turn.turnScope
@@ -114,7 +116,15 @@ export function journalClaudeResult(
       String(message.session_id),
       observedAt
     )
-    turn.holdForSteer(claudeTurnEndForResult(message, observedAt))
+    turn.holdForSteer(
+      claudeTurnEndForResult(
+        message,
+        observedAt,
+        false,
+        subagentUsage.snapshot(turnId),
+        subagentUsage.mainModel
+      )
+    )
     return
   }
   if (settlesTurn && !command) {
@@ -184,15 +194,21 @@ export function journalClaudeResult(
     turn.suppressReopenOnFailure(message.is_error === true || authFailure !== null)
     corrections.abandon()
     streamedText.finish({ completedAt: observedAt })
-    const end = claudeTurnEndForResult(message, observedAt)
+    const subagents = subagentUsage.snapshot(turnId)
+    const mainModel = subagentUsage.mainModel
+    const end = claudeTurnEndForResult(message, observedAt, false, subagents, mainModel)
     context.settle(
       message,
       commandResult?.end ??
         (authFailure ? { ...end, state: 'completed', outcome: 'failure' } : end),
       stopCheck && !commandResult
-        ? { check: stopCheck, end: claudeTurnEndForResult(message, observedAt, true) }
+        ? {
+            check: stopCheck,
+            end: claudeTurnEndForResult(message, observedAt, true, subagents, mainModel)
+          }
         : undefined
     )
+    subagentUsage.clear()
     streamedBlocks.clear()
     streamedText.settle()
   }

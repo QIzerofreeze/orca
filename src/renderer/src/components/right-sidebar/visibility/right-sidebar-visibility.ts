@@ -53,9 +53,10 @@ export function rightSidebarShowsPullRequestData(
     | 'rightSidebarOpen'
     | 'rightSidebarTab'
     | 'worktreesByRepo'
-  >
+  > & { projectlessChatOpen?: boolean }
 ): boolean {
   if (
+    state.projectlessChatOpen ||
     !canShowRightSidebarForView(state.activeView) ||
     !state.rightSidebarOpen ||
     (state.rightSidebarTab !== 'checks' && state.rightSidebarTab !== 'source-control')
