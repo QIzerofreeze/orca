@@ -18,13 +18,18 @@ import { setDesktopReportUpdateStatus } from '../orca-profiles/cloud-auth/deskto
 import { registerUpdaterService } from './updater-service-slot'
 
 const updater = new UpdaterSetup()
-setDesktopReportUpdateStatus(() => updater.getUpdateStatus())
+// Personal fork builds sync via git; never let official stablyai/orca installers overwrite them.
+const DISABLE_IN_APP_AUTO_UPDATE = true
+let statusWindowGetter: () => BrowserWindow | null = () => null
+let disabledUpdateStatus: UpdateStatus = { state: 'idle' }
+
+setDesktopReportUpdateStatus(() => getUpdateStatus())
 registerUpdaterService({
-  getUpdateStatus: () => updater.getUpdateStatus(),
-  isQuittingForUpdate: () => updater.isQuittingForUpdate(),
-  isNativeUpdateInstallUnderWay: () => updater.isNativeUpdateInstallUnderWay(),
-  applyTeamPolicyBeforeQuit: () => updater.applyTeamPolicyBeforeQuit(),
-  applyAutomaticUpdatesSetting: () => updater.applyAutomaticUpdatesSetting()
+  getUpdateStatus,
+  isQuittingForUpdate,
+  isNativeUpdateInstallUnderWay,
+  applyTeamPolicyBeforeQuit,
+  applyAutomaticUpdatesSetting
 })
 
 export function resolveUpdateInstallMode(isServeMode: boolean): UpdateInstallMode {
@@ -32,7 +37,7 @@ export function resolveUpdateInstallMode(isServeMode: boolean): UpdateInstallMod
 }
 
 export function getUpdateStatus(): UpdateStatus {
-  return updater.getUpdateStatus()
+  return DISABLE_IN_APP_AUTO_UPDATE ? disabledUpdateStatus : updater.getUpdateStatus()
 }
 
 export function getRemoteServerUpdateSupport(): RemoteServerUpdateSupport {
@@ -62,38 +67,64 @@ export function installRemoteServerUpdate(
 }
 
 export function checkForUpdates(): void {
+  if (DISABLE_IN_APP_AUTO_UPDATE) {
+    return
+  }
   updater.checkForUpdates()
 }
 
 export function checkForUpdatesFromMenu(options?: UpdateCheckOptions): void {
+  if (DISABLE_IN_APP_AUTO_UPDATE) {
+    disabledUpdateStatus = { state: 'not-available', userInitiated: true }
+    const win = statusWindowGetter()
+    if (win && !win.isDestroyed()) {
+      win.webContents.send('updater:status', disabledUpdateStatus)
+    }
+    return
+  }
   updater.checkForUpdatesFromMenu(options)
 }
 
 export function applyAutomaticUpdatesSetting(): void {
+  if (DISABLE_IN_APP_AUTO_UPDATE) {
+    return
+  }
   updater.applyAutomaticUpdatesSetting()
 }
 
 export function downloadUpdate(): void {
+  if (DISABLE_IN_APP_AUTO_UPDATE) {
+    return
+  }
   updater.downloadUpdate()
 }
 
 export function quitAndInstall(): void {
+  if (DISABLE_IN_APP_AUTO_UPDATE) {
+    return
+  }
   updater.quitAndInstall('manual')
 }
 
 export function snoozeRequiredUpdate(): Promise<void> {
+  if (DISABLE_IN_APP_AUTO_UPDATE) {
+    return Promise.resolve()
+  }
   return updater.snoozeRequiredUpdate()
 }
 
 export function isQuittingForUpdate(): boolean {
-  return updater.isQuittingForUpdate()
+  return DISABLE_IN_APP_AUTO_UPDATE ? false : updater.isQuittingForUpdate()
 }
 
 export function isNativeUpdateInstallUnderWay(): boolean {
-  return updater.isNativeUpdateInstallUnderWay()
+  return DISABLE_IN_APP_AUTO_UPDATE ? false : updater.isNativeUpdateInstallUnderWay()
 }
 
 export function applyTeamPolicyBeforeQuit(): void {
+  if (DISABLE_IN_APP_AUTO_UPDATE) {
+    return
+  }
   updater.applyTeamPolicyBeforeQuit()
 }
 
@@ -109,14 +140,23 @@ export async function listAvailableReleaseBuilds(
   channel: ReleaseChannel,
   options?: ReleaseBuildListOptions
 ): Promise<ReleaseBuild[]> {
+  if (DISABLE_IN_APP_AUTO_UPDATE) {
+    return []
+  }
   return updater.listAvailableReleaseBuilds(channel, options)
 }
 
 export function dismissNudge(): void {
+  if (DISABLE_IN_APP_AUTO_UPDATE) {
+    return
+  }
   updater.dismissNudge()
 }
 
 export function dismissAvailableUpdate(): void {
+  if (DISABLE_IN_APP_AUTO_UPDATE) {
+    return
+  }
   updater.dismissAvailableUpdate()
 }
 
@@ -124,5 +164,9 @@ export function setupAutoUpdater(
   mainWindow: BrowserWindow | null,
   opts?: UpdaterSetupOptions
 ): void {
+  if (DISABLE_IN_APP_AUTO_UPDATE) {
+    statusWindowGetter = opts?.getMainWindow ?? (mainWindow ? () => mainWindow : statusWindowGetter)
+    return
+  }
   updater.setupAutoUpdater(mainWindow, opts)
 }

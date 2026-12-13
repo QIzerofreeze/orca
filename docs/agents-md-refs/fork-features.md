@@ -90,3 +90,7 @@ Antigravity 的 Gemini 4 Neon、Hydrogen、Carbon、Argon 按基础模型估算 
 ## 每轮对话用量
 
 原生聊天在每轮最终回复下方显示 [Token 用量和平均速度](../../src/renderer/src/components/native-chat/usage/NativeChatTurnUsage.tsx)。Claude 读取结果帧，并合并本轮内转发的子智能体消息用量（按消息 ID 去重，无转发消息时回退到 `task_notification` 汇总）；Codex 按同一轮主线程与子智能体线程的用量变化分别做差合并（上下文占用环仍只统计主线程）；ACP 使用支持该字段的智能体返回的用量。总量包含主会话与子智能体的输入和输出，详情浮层在存在子智能体消耗时额外显示「子智能体」明细；多模型协作（如主线程与子智能体使用不同模型）按各模型分别套用[离线价表](../../src/shared/diagnostics/usage-pricing.ts)后求和估算费用。速度使用输出 Token 除以整轮耗时（包括工具等待）。点击用量按钮展开或收起模型、缓存、子智能体、速度与费用明细。多次调用按平均输入量选择价格档位。缺少模型价格或本轮用量时显示“—”。没有用量时，按可见回复文字粗估输出并标注，缺少有效时长则隐藏速度。该显示不扫描本机日志。要隐藏它，移除原生聊天助手行中的 `NativeChatTurnUsage`，同时移除对应的高度预留。
+
+## 禁用官方应用内自动更新
+
+个人魔改版通过 Git 同步上游更新，[updater-service.ts](../../src/main/updater/updater-service.ts) 中的 `DISABLE_IN_APP_AUTO_UPDATE = true` 禁用了本机桌面端的官方自动更新检查、下载、安装和版本列表拉取，防止官方安装包覆盖本地魔改。手动点击检查更新会直接返回无更新状态，不影响远程主机更新接口。要恢复官方更新，将该常量改回 `false` 即可。
