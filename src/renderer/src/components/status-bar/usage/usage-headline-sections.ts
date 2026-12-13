@@ -128,13 +128,13 @@ function headlineSections(
   return scope === 'all' ? usedSections(p, t) : primarySections(p, t)
 }
 
-/** Most-consumed window within the scope. */
-export function getTightestUsageSection(
+const FIVE_HOUR_WINDOW_MINUTES = 300
+
+function pickTightestSection(
   p: ProviderRateLimits,
-  t?: Translate,
-  scope: UsageHeadlineScope = 'primary'
+  sections: readonly UsageSection[],
+  t?: Translate
 ): UsageSection | null {
-  const sections = headlineSections(p, t, scope)
   if (sections.length === 0) {
     return null
   }
@@ -145,6 +145,27 @@ export function getTightestUsageSection(
       : current
   )
   return { ...tightest, label: shortUsageLabel(p, tightest, true, t) }
+}
+
+/** Most-consumed window within the scope. */
+export function getTightestUsageSection(
+  p: ProviderRateLimits,
+  t?: Translate,
+  scope: UsageHeadlineScope = 'primary'
+): UsageSection | null {
+  return pickTightestSection(p, headlineSections(p, t, scope), t)
+}
+
+function pickHeadlineSection(
+  p: ProviderRateLimits,
+  sections: readonly UsageSection[],
+  t?: Translate
+): UsageSection | null {
+  // Why: status bar and compact usage popover prefer the 5h window whenever available.
+  const fiveHour = sections.filter(
+    (section) => section.window.windowMinutes === FIVE_HOUR_WINDOW_MINUTES
+  )
+  return pickTightestSection(p, fiveHour.length > 0 ? fiveHour : sections, t)
 }
 
 /**
@@ -194,12 +215,12 @@ export function getUsageHeadlineSection(
     }
   }
   if ((p.provider === 'antigravity' || p.provider === 'claude') && scope === 'all') {
-    const primary = getTightestUsageSection(p, t, 'primary')
+    const primary = pickHeadlineSection(p, primarySections(p, t), t)
     if (primary) {
       return primary
     }
   }
-  return getTightestUsageSection(p, t, scope)
+  return pickHeadlineSection(p, headlineSections(p, t, scope), t)
 }
 
 /** The most-used scoped (Fable/MCP) window at or above minUsedPercent, labeled for the roster. */

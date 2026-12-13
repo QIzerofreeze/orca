@@ -48,7 +48,7 @@ function agySnapshot(buckets: RateLimitBucket[], weeklyUsed = 100): ProviderRate
 }
 
 describe('Antigravity usage pool summaries', () => {
-  it('prefers Gemini over exhausted 3P for headlines and template values even with a stale mixed rollup', () => {
+  it('prefers Gemini 5h over Gemini weekly and exhausted 3P for headlines while keeping template values', () => {
     const limits = agySnapshot([
       bucket({
         id: 'gemini-weekly',
@@ -71,7 +71,7 @@ describe('Antigravity usage pool summaries', () => {
       })
     ])
 
-    expect(getUsageHeadlineSection(limits, undefined, 'all')?.window.usedPercent).toBe(74)
+    expect(getUsageHeadlineSection(limits, undefined, 'all')?.window.usedPercent).toBe(24)
     expect(getUrgentScopedSection(limits)?.window.usedPercent).toBe(100)
 
     const remaining = buildUsageFormatValues(limits, {

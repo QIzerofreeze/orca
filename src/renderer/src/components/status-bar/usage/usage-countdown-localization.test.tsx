@@ -160,7 +160,7 @@ it('localizes the default caller and headline return values without changing dur
   const weekly = usageWindow(10080, NOW + 57 * HOUR, 90)
   const usage = limits(weekly)
   expect(formatRateLimitWindowChipLabel(weekly, NOW)).toBe('2j 9h')
-  expect(getUsageHeadlineSection(usage, translate)?.label).toBe('2j 9h')
+  expect(getUsageHeadlineSection(usage, translate)?.label).toBe('3h 54min')
   expect(getTightestUsageSection(usage, translate)?.label).toBe('2j 9h')
 
   expect(formatRateLimitWindowChipLabel({ ...weekly, resetsAt: 0 }, NOW)).toBe('now')

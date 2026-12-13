@@ -94,3 +94,7 @@ Antigravity 的 Gemini 4 Neon、Hydrogen、Carbon、Argon 按基础模型估算 
 ## 禁用官方应用内自动更新
 
 个人魔改版通过 Git 同步上游更新，[updater-service.ts](../../src/main/updater/updater-service.ts) 中的 `DISABLE_IN_APP_AUTO_UPDATE = true` 禁用了本机桌面端的官方自动更新检查、下载、安装和版本列表拉取，防止官方安装包覆盖本地魔改。手动点击检查更新会直接返回无更新状态，不影响远程主机更新接口。要恢复官方更新，将该常量改回 `false` 即可。
+
+## 底部使用量栏优先显示 5h 额度
+
+底部状态栏与使用量浮层的精简视图（[usage-headline-sections.ts](../../src/renderer/src/components/status-bar/usage/usage-headline-sections.ts)）在存在 5 小时额度窗口（`windowMinutes === 300`，如 Codex、Claude、Antigravity Gemini 的 5h 窗口）时优先展示 5h 额度及其重置倒计时，不再被更高消耗比例的周额度覆盖；无 5h 窗口的服务商仍按原逻辑显示最紧张窗口。
