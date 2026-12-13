@@ -1,4 +1,4 @@
-import { useShallow } from 'zustand/react/shallow'
+import { useShallow } from '@/store/shallow'
 import { useAppStore } from '@/store/index'
 import { selectProjectlessChatView } from '@/components/floating-terminal/workspace/projectless-chat-view'
 import { useActiveRepo } from '@/store/repos/use-repository-catalog'

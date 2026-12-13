@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store'
 import { everyUserProjectHidden } from '../../../../../../shared/project/catalog/hidden-projects'
+import { WorktreeListShortcutKeyboard } from '../navigation/WorktreeListShortcutKeyboard'
 
 export function SidebarWorktreeListEmptyState({
   hasFilters,
@@ -22,6 +23,8 @@ export function SidebarWorktreeListEmptyState({
       data-contextual-tour-target="workspace-list"
       className="relative flex min-h-0 flex-initial flex-col"
     >
+      {/* The viewport that owns the workspace shortcuts isn't mounted without rows; Bots rows still cycle. */}
+      <WorktreeListShortcutKeyboard />
       <div className="worktree-sidebar-scrollbar flex min-h-0 flex-initial flex-col overflow-y-auto overflow-x-hidden pl-1 pt-px">
         <div className="flex flex-col items-center gap-2 px-4 py-6 text-center text-[11px] text-muted-foreground">
           {discoveryCompleted && (
