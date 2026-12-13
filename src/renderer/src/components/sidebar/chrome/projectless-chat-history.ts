@@ -4,6 +4,7 @@ import { isProjectlessTab } from '@/components/floating-terminal/workspace/proje
 import { readNativeChatComposerDraft } from '@/components/native-chat/drafts/native-chat-composer-draft-store'
 import { structuredAgentSessionDraftScopeKey } from '@/components/native-chat/drafts/native-chat-draft-scope'
 import { translate } from '@/i18n/i18n'
+import { recomputeOn } from '@/lib/recompute-on'
 import { getStructuredAgentSessionStatusFeed } from '@/runtime/native-chat/status/structured-agent-session-status-feed'
 import { useAppStore } from '@/store/index'
 import { isProjectlessChatId } from '../../../../../shared/agent-session/identity/projectless-chat'
@@ -194,6 +195,31 @@ export function isProjectlessChatStarted(sessionId: string): boolean {
   )
 }
 
+function createSavedProjectlessReader(
+  feed: ReturnType<typeof getStructuredAgentSessionStatusFeed>
+): () => ProjectlessChat[] {
+  let revision = -1
+  let saved: ProjectlessChat[] = []
+  return () => {
+    if (revision !== feed.getNamingRevision()) {
+      revision = feed.getNamingRevision()
+      const rows: ProjectlessChat[] = []
+      for (const note of feed.getNamingSnapshot().values()) {
+        if (isProjectlessChatId(note.sessionId) && note.hasMessages === true) {
+          rows.push({
+            sessionId: note.sessionId,
+            agent: note.agent,
+            name: note.conversationName,
+            updatedAt: note.updatedAt
+          })
+        }
+      }
+      saved = rows.toReversed()
+    }
+    return saved
+  }
+}
+
 export function useProjectlessHistory() {
   const archive = useProjectlessArchiveIds()
   const deletedVersion = useSyncExternalStore(
@@ -204,65 +230,47 @@ export function useProjectlessHistory() {
   const tabs = useAppStore((s) => s.unifiedTabsByWorktree[worktreeId])
   const feed = getStructuredAgentSessionStatusFeed({ kind: 'local' })
   useEffect(() => feed.activate(), [feed])
-  const readSaved = useMemo(() => {
-    let revision = -1
-    let saved: ProjectlessChat[] = []
-    return () => {
-      if (revision !== feed.getNamingRevision()) {
-        revision = feed.getNamingRevision()
-        const rows: ProjectlessChat[] = []
-        for (const note of feed.getNamingSnapshot().values()) {
-          if (isProjectlessChatId(note.sessionId) && note.hasMessages === true) {
-            rows.push({
-              sessionId: note.sessionId,
-              agent: note.agent,
-              name: note.conversationName,
-              updatedAt: note.updatedAt
+  const readSaved = useMemo(() => createSavedProjectlessReader(feed), [feed])
+  const saved = useSyncExternalStore(feed.subscribe, readSaved, readSaved)
+  const chats = useMemo(
+    () =>
+      recomputeOn([deletedVersion], () => {
+        const savedById = new Map(saved.map((chat) => [chat.sessionId, chat]))
+        const open = tabs?.filter(isProjectlessTab).sort((a, b) => b.createdAt - a.createdAt) ?? []
+        const byId = new Map<string, ProjectlessChat>()
+        for (const tab of open) {
+          if (
+            !deletedIds.has(tab.entityId) &&
+            (savedById.has(tab.entityId) || isProjectlessChatStarted(tab.entityId))
+          ) {
+            const savedChat = savedById.get(tab.entityId)
+            byId.set(tab.entityId, {
+              sessionId: tab.entityId,
+              agent: tab.agentSessionAgent ?? savedChat?.agent,
+              name: savedChat?.name,
+              updatedAt: savedChat?.updatedAt ?? tab.createdAt,
+              tab
             })
           }
         }
-        saved = rows.toReversed()
-      }
-      return saved
-    }
-  }, [feed])
-  const saved = useSyncExternalStore(feed.subscribe, readSaved, readSaved)
-  const chats = useMemo(() => {
-    void deletedVersion
-    const savedById = new Map(saved.map((chat) => [chat.sessionId, chat]))
-    const open = tabs?.filter(isProjectlessTab).sort((a, b) => b.createdAt - a.createdAt) ?? []
-    const byId = new Map<string, ProjectlessChat>()
-    for (const tab of open) {
-      if (
-        !deletedIds.has(tab.entityId) &&
-        (savedById.has(tab.entityId) || isProjectlessChatStarted(tab.entityId))
-      ) {
-        const savedChat = savedById.get(tab.entityId)
-        byId.set(tab.entityId, {
-          sessionId: tab.entityId,
-          agent: tab.agentSessionAgent ?? savedChat?.agent,
-          name: savedChat?.name,
-          updatedAt: savedChat?.updatedAt ?? tab.createdAt,
-          tab
-        })
-      }
-    }
-    for (const chat of saved) {
-      if (!deletedIds.has(chat.sessionId) && !byId.has(chat.sessionId)) {
-        byId.set(chat.sessionId, chat)
-      }
-    }
-    const ordered = [...byId.values()]
-      .map((chat) => ({ ...chat, archived: archive.has(chat.sessionId) }))
-      .sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0))
-    const visible: ProjectlessChat[] = []
-    const archived: ProjectlessChat[] = []
-    for (const chat of ordered) {
-      const group = chat.archived ? archived : visible
-      group.push(chat)
-    }
-    return { all: ordered, visible, archived }
-  }, [archive, deletedVersion, saved, tabs])
+        for (const chat of saved) {
+          if (!deletedIds.has(chat.sessionId) && !byId.has(chat.sessionId)) {
+            byId.set(chat.sessionId, chat)
+          }
+        }
+        const ordered = [...byId.values()]
+          .map((chat) => ({ ...chat, archived: archive.has(chat.sessionId) }))
+          .sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0))
+        const visible: ProjectlessChat[] = []
+        const archived: ProjectlessChat[] = []
+        for (const chat of ordered) {
+          const group = chat.archived ? archived : visible
+          group.push(chat)
+        }
+        return { all: ordered, visible, archived }
+      }),
+    [archive, deletedVersion, saved, tabs]
+  )
 
   return { ...chats, setArchived: setProjectlessChatArchived }
 }

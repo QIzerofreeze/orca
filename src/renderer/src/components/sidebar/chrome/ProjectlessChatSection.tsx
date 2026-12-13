@@ -22,6 +22,7 @@ import { cn } from '@/lib/class-names'
 import { useNow } from '@/lib/window-activity/use-now'
 import { useStructuredChatTabNaming } from '@/runtime/native-chat/naming/structured-conversation-name'
 import { useAppStore } from '@/store/index'
+import { appStoreActions } from '@/store/actions'
 import { useLiveTabLabel } from '@/store/keyed-subscriptions/use-keyed-store-hooks'
 import { defaultAgentChatLabel } from '../../../../../shared/agent-session/conversation-naming/agent-session-chat-label'
 import { stripLeadingAgentTitleDecoration } from '../../../../../shared/agent-status/title/agent-title-decoration'
@@ -31,6 +32,24 @@ import { SidebarSectionHeader } from '../SidebarSectionHeader'
 import { ProjectlessChatButton } from './ProjectlessChatButton'
 import { ProjectlessLoadMore } from './ProjectlessLoadMore'
 import { useProjectlessHistory, type ProjectlessChat } from './projectless-chat-history'
+
+async function reopenSavedProjectlessChat(
+  sessionId: string,
+  setBusy: (value: boolean) => void,
+  errorMessage: string
+): Promise<boolean> {
+  setBusy(true)
+  try {
+    const actions = await import('./projectless-chat')
+    await actions.reopenProjectlessChat(sessionId)
+    return true
+  } catch {
+    toast.error(errorMessage)
+    return false
+  } finally {
+    setBusy(false)
+  }
+}
 
 function ChatRow({
   chat,
@@ -68,14 +87,13 @@ function ChatRow({
     if (tab) {
       revealProjectlessChats(sessionId)
     } else {
-      setBusy(true)
-      try {
-        await (await import('./projectless-chat')).reopenProjectlessChat(sessionId)
-      } catch {
-        toast.error(t('projectlessChat.reopenFailed', 'Could not reopen this chat. Try again.'))
+      const reopened = await reopenSavedProjectlessChat(
+        sessionId,
+        setBusy,
+        t('projectlessChat.reopenFailed', 'Could not reopen this chat. Try again.')
+      )
+      if (!reopened) {
         return
-      } finally {
-        setBusy(false)
       }
     }
     if (archived) {
@@ -239,7 +257,6 @@ function LocalChatSection() {
   })
   const collapsed = useAppStore((s) => s.collapsedGroups.has(PROJECTLESS_SECTION_KEY))
   const now = useNow(60_000, !collapsed && !empty)
-  const toggle = useAppStore((s) => s.toggleCollapsedGroup)
   const title = t('projectlessChat.section', 'No project')
   const filterLabel = t('projectlessChat.filter', 'Filter chats')
   const showArchivedLabel =
@@ -286,7 +303,7 @@ function LocalChatSection() {
           label: collapsed
             ? t('sidebar.projectsSection.expand', 'Expand {{title}}', { title })
             : t('sidebar.projectsSection.collapse', 'Collapse {{title}}', { title }),
-          onToggle: () => toggle(PROJECTLESS_SECTION_KEY)
+          onToggle: () => appStoreActions.toggleCollapsedGroup(PROJECTLESS_SECTION_KEY)
         }}
         actions={
           <>

@@ -17,7 +17,9 @@ export function ProjectlessLoadMore({
   const ref = useRef<HTMLButtonElement>(null)
   const triggered = useRef(false)
   const loadMoreRef = useRef(onLoadMore)
-  loadMoreRef.current = onLoadMore
+  useEffect(() => {
+    loadMoreRef.current = onLoadMore
+  }, [onLoadMore])
 
   useEffect(() => {
     triggered.current = false

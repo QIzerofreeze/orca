@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
-import { formatUsageTokens, formatUsageCost } from '../usage-overview-model'
+import { formatUsageCost } from '../usage-overview-model'
+import { formatTokens } from '../usage-formatters'
 import { colors, amount, type DashboardData } from './dashboard-data'
 
 function niceStep(max: number) {
@@ -14,8 +15,7 @@ export function UsageTrend({ data }: { data: DashboardData }) {
   const locale = useIntlLocale()
   const [hover, setHover] = useState<number | null>(null)
   const { dates: days, providers, metric, hourly } = data
-  const fmt = (n: number) =>
-    metric === 'tokens' ? formatUsageTokens(n, locale) : formatUsageCost(n)
+  const fmt = (n: number) => (metric === 'tokens' ? formatTokens(n, locale) : formatUsageCost(n))
   const series = providers.map((p) => ({
     ...p,
     values: days.map((d) => {

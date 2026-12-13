@@ -11,7 +11,8 @@ import {
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
-import { formatUsageCost, formatUsageTokens } from '../usage-overview-model'
+import { formatUsageCost } from '../usage-overview-model'
+import { formatTokens } from '../usage-formatters'
 import {
   amount,
   money,
@@ -126,7 +127,7 @@ function Breakdown({ data }: { data: DashboardData }) {
                           <td key={p.id} className="text-muted-foreground">
                             {v
                               ? metric === 'tokens'
-                                ? formatUsageTokens(processed(v), locale)
+                                ? formatTokens(processed(v), locale)
                                 : money(v)
                               : '—'}
                           </td>
@@ -189,7 +190,7 @@ function Summary({ data }: { data: DashboardData }) {
   const t = useTranslate(),
     locale = useIntlLocale()
   const { total, providers, metric } = data
-  const tokens = (n: number) => formatUsageTokens(n, locale)
+  const tokens = (n: number) => formatTokens(n, locale)
   const count = processed(total)
   const totals = [
     [t('forkUsage.processed', 'Processed tokens'), tokens(count)],
