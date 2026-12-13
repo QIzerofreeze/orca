@@ -126,7 +126,7 @@ export function NativeChatTurnUsage({
               value={hasCache ? format(input - cache) : '—'}
             />
             <UsageRow
-              label={t('turnUsage.read', 'Cache read')}
+              label={t('turnUsage.read', 'Cached input')}
               value={hasCache ? format(cache) : '—'}
             />
             <UsageRow

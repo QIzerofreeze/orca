@@ -28,9 +28,14 @@ function antigravityRateModel(name: string): string {
     return 'gemini-4-carbon'
   }
   const base = name.replace(
-    /(?:-(?:extra-low|low|medium|high|xhigh|tiered|control|thinking|agent|orchestrator|trial|n|r))+$/,
+    /(?:[-:](?:none|minimal|extra-low|low|medium|high|xhigh|max|tiered|control|thinking|agent|orchestrator|trial|n|r))+$/,
     ''
   )
+  if (base.startsWith('claude-')) {
+    return base
+      .replace(/^claude-(\d+(?:\.\d+)?)-(sonnet|opus|haiku)/, 'claude-$2-$1')
+      .replaceAll('.', '-')
+  }
   return base === 'gemini-3-flash' ? 'gemini-3-flash-preview' : base
 }
 

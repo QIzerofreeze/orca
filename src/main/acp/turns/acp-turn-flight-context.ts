@@ -72,10 +72,13 @@ export function settleAcpAnsweredPrompt(
           : 'stop'
   const nextTurn =
     !retire && !ctx.isEnded() && next ? acpPromptTurnId(next.clientMessageId) : undefined
+  const model = ctx.deps.currentModel?.()
   lane.apply(
-    nextTurn !== undefined
-      ? lane.translator.promptResult(clientMessageId, result, now(), cancel, nextTurn)
-      : lane.translator.promptResult(clientMessageId, result, now(), cancel)
+    model !== undefined
+      ? lane.translator.promptResult(clientMessageId, result, now(), cancel, nextTurn, model)
+      : nextTurn !== undefined
+        ? lane.translator.promptResult(clientMessageId, result, now(), cancel, nextTurn)
+        : lane.translator.promptResult(clientMessageId, result, now(), cancel)
   )
   ctx.sink.accept(clientMessageId)
   // Only an answered prompt proves its turn ended; a failed one may leave the agent's turn running.

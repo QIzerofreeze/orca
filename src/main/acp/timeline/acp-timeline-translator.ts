@@ -140,11 +140,12 @@ export class AcpTimelineTranslator {
     { stopReason, _meta, usage }: PromptResponse,
     at: number,
     cancel?: AcpPromptCancel,
-    nextTurn?: string
+    nextTurn?: string,
+    model?: string
   ): ProviderTimelineEvent[] {
     const hookBlock = this.dialect.hookBlock?.(_meta)
     const end = this.finishPrompt(clientMessageId, { stopReason, at, hookBlock, cancel, nextTurn })
-    AcpPromptTurns.attachUsage(end, usage)
+    AcpPromptTurns.attachUsage(end, usage, model)
     return [...end, ...this.context.promptResult(_meta, at, this.dialect, this.providerSessionId)]
   }
 

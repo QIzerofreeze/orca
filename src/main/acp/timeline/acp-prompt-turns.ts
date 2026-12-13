@@ -41,9 +41,15 @@ export class AcpPromptTurns {
       outputTokens: number
       cachedReadTokens?: number | null
       cachedWriteTokens?: number | null
-    } | null
+    } | null,
+    model?: string
   ): void {
-    const tokens = turnTokenUsage(usage?.totalTokens, usage?.outputTokens, usage?.cachedReadTokens)
+    const tokens = turnTokenUsage(
+      usage?.totalTokens,
+      usage?.outputTokens,
+      usage?.cachedReadTokens,
+      model
+    )
     const settled = events.findLast((event) => event.type === 'turn.end')
     if (tokens && settled) {
       const write = usage?.cachedWriteTokens

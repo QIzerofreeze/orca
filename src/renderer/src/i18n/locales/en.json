@@ -5,7 +5,7 @@
     "model": "Provider / Model",
     "hit": "Cache hit",
     "fresh": "Uncached input",
-    "read": "Cache read",
+    "read": "Cached input",
     "output": "Output",
     "subagents": "Subagents",
     "subagentsCount": "Subagents ({{count}})",

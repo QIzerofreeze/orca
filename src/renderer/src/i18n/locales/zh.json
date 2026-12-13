@@ -5,7 +5,7 @@
     "model": "提供方 / 模型",
     "hit": "缓存命中",
     "fresh": "未缓存输入",
-    "read": "缓存读取",
+    "read": "缓存输入",
     "output": "输出",
     "subagents": "子智能体",
     "subagentsCount": "子智能体 ({{count}})",
