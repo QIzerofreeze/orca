@@ -1,6 +1,6 @@
 import React, { useId, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChevronRight } from 'lucide-react'
+import { ChevronRight, Folder } from 'lucide-react'
 import { useShallow } from '@/store/shallow'
 import { useAppStore } from '@/store'
 import { useUserManagedRepos } from '@/store/repos/user-managed-repos'
@@ -101,6 +101,7 @@ const HiddenProjectsSectionSurface = React.memo(function HiddenProjectsSectionSu
                 data-testid="hidden-project"
                 className="group/hidden-project flex h-7 min-w-0 items-center gap-1.5 rounded-md pl-1.5 pr-0.5 transition-colors hover:bg-worktree-sidebar-accent focus-within:bg-worktree-sidebar-accent"
               >
+                <Folder className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
                 <span className="min-w-0 flex-1 truncate text-[13px] leading-4">
                   {repo.displayName}
                 </span>

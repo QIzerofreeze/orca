@@ -21,7 +21,7 @@ export function getWorktreeCardFrameGeometry({
   const minInset =
     newCardStyle && !statusLane ? NEW_CARD_MIN_CONTENT_INSET : FLUSH_CARD_MIN_CONTENT_INSET
   const cardPaddingLeft = flushSurface
-    ? getFlushWorktreeCardPaddingLeft(contentIndent, statusLane, minInset)
+    ? getFlushWorktreeCardPaddingLeft(contentIndent, statusLane, minInset, newCardStyle)
     : contentIndent > 0
       ? `calc(0.125rem + ${contentIndent}px)`
       : null

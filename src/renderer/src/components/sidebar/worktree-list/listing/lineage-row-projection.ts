@@ -10,13 +10,11 @@ import {
 import { getFolderWorkspaceHostIdentity } from '../../../../../../shared/folder-workspaces/folder-workspace-worktree'
 import type { WorktreeGroupBy } from '../../../../../../shared/sidebar-list/row-types'
 import {
+  getFlushWorktreeCardPaddingLeftPx,
   getFolderWorkspaceRowGeometry,
   getWorktreeCardContentIndentDirect,
   getWorktreeCardSurfaceInsetDirect,
-  FLUSH_CARD_CONTENT_PULLBACK,
-  NEW_CARD_STYLE_STATUS_LANE_EXTRA_PULLBACK,
   FLUSH_CARD_MIN_CONTENT_INSET,
-  NEW_CARD_MIN_CONTENT_INSET,
   WORKTREE_CARD_SURFACE_LEFT_INSET,
   LINEAGE_CHILDREN_INLINE_OFFSET,
   LEGACY_STATUS_LANE_CENTER
@@ -102,13 +100,10 @@ export function buildLineageRowProjection(
       if (parent !== null) {
         hasNestedLineage = true
         const ancestor = frames[parent]
-        const minPadding = v2 ? NEW_CARD_MIN_CONTENT_INSET : FLUSH_CARD_MIN_CONTENT_INSET
-        const padding = Math.max(
-          minPadding,
-          ancestor.contentIndent -
-            FLUSH_CARD_CONTENT_PULLBACK -
-            (statusLane ? NEW_CARD_STYLE_STATUS_LANE_EXTRA_PULLBACK : 0)
-        )
+        const padding = getFlushWorktreeCardPaddingLeftPx(ancestor.contentIndent, {
+          statusLane,
+          v2
+        })
         const childInlineOffset = v2 ? 10 : LINEAGE_CHILDREN_INLINE_OFFSET
         left = ancestor.left + WORKTREE_CARD_SURFACE_LEFT_INSET + padding + childInlineOffset
         right = ancestor.right

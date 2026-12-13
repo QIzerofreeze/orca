@@ -9,6 +9,8 @@ export const NEW_CARD_STYLE_STATUS_LANE_EXTRA_PULLBACK = 8
 export const FLUSH_CARD_MIN_CONTENT_INSET = 2
 // Why: lane-less new cards have no leading status column, so text needs symmetric inner padding.
 export const NEW_CARD_MIN_CONTENT_INSET = 10
+// Why: lane-less v2 grouped cards add 14px (13 + 14 + 5 = 32px) so worktree names align under project names.
+export const NEW_CARD_V2_GROUPED_CONTENT_OFFSET = 14
 export const WORKTREE_CARD_SURFACE_MARGIN = 4
 export const WORKTREE_CARD_SURFACE_LEFT_INSET = WORKTREE_CARD_SURFACE_MARGIN + 1
 // Why: level-1 lineage keeps the grouped-card anchor; deeper levels advance evenly, not cumulatively.
@@ -38,6 +40,20 @@ export function getProjectGroupHeaderPaddingLeft(depth: number): number {
     PROJECT_GROUP_HEADER_BASE_PADDING +
     Math.min(clampDepth(depth), MAX_PROJECT_GROUP_HEADER_DEPTH) * PROJECT_GROUP_HEADER_INDENT
   )
+}
+
+export function getProjectHeaderSurfaceStyle(depth: number): {
+  marginLeft: number
+  width: string
+  paddingLeft: number
+} {
+  const marginLeft = getWorktreeCardSurfaceInsetDirect(true, depth) + WORKTREE_CARD_SURFACE_MARGIN
+  return {
+    marginLeft,
+    width: `calc(100% - ${marginLeft}px)`,
+    // Why: border (1px) + marginLeft + paddingLeft lands the leading icon at getProjectGroupHeaderPaddingLeft(depth).
+    paddingLeft: PROJECT_GROUP_HEADER_BASE_PADDING - WORKTREE_CARD_SURFACE_LEFT_INSET
+  }
 }
 
 export function getWorktreeCardContentIndentDirect(
@@ -149,11 +165,37 @@ export function getWorktreeCardSurfaceInset(args: {
   return getWorktreeCardSurfaceInsetDirect(args.isGrouped, args.groupDepth)
 }
 
+export function getFlushWorktreeCardPaddingLeftPx(
+  contentIndent: number,
+  {
+    statusLane = false,
+    v2 = false
+  }: {
+    statusLane?: boolean
+    v2?: boolean
+  } = {}
+): number {
+  const minInset = v2 && !statusLane ? NEW_CARD_MIN_CONTENT_INSET : FLUSH_CARD_MIN_CONTENT_INSET
+  if (contentIndent <= 0) {
+    return minInset
+  }
+  if (v2 && !statusLane) {
+    return Math.max(minInset, contentIndent + NEW_CARD_V2_GROUPED_CONTENT_OFFSET)
+  }
+  const pullback =
+    FLUSH_CARD_CONTENT_PULLBACK + (statusLane ? NEW_CARD_STYLE_STATUS_LANE_EXTRA_PULLBACK : 0)
+  return Math.max(minInset, contentIndent - pullback)
+}
+
 export function getFlushWorktreeCardPaddingLeft(
   contentIndent: number,
   applyNewCardStyleStatusLaneOffset = false,
-  minInset = FLUSH_CARD_MIN_CONTENT_INSET
+  minInset = FLUSH_CARD_MIN_CONTENT_INSET,
+  v2 = false
 ): string {
+  if (v2 && !applyNewCardStyleStatusLaneOffset) {
+    return `${getFlushWorktreeCardPaddingLeftPx(contentIndent, { statusLane: false, v2: true })}px`
+  }
   const pullback =
     FLUSH_CARD_CONTENT_PULLBACK +
     (applyNewCardStyleStatusLaneOffset ? NEW_CARD_STYLE_STATUS_LANE_EXTRA_PULLBACK : 0)

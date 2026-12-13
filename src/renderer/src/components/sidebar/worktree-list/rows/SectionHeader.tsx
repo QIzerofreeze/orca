@@ -3,6 +3,7 @@ import {
   getRootProjectHeaderOccurrenceKey
 } from '../drag/root-project-header-drop'
 import React from 'react'
+import { Folder } from 'lucide-react'
 import { ProjectHeaderHostLabel, ProjectHeaderHostTooltip } from './ProjectHeaderHostLabel'
 import type { VirtualItem } from '@tanstack/react-virtual'
 import { cn } from '@/lib/class-names'
@@ -23,7 +24,7 @@ import { getStickyHeaderRowProps, type StickyPushRange } from '../viewport/virtu
 import { getSidebarHeaderVisual } from './header-visuals'
 import { ProjectHeaderActions } from './ProjectHeaderActions'
 import {
-  getProjectGroupHeaderPaddingLeft,
+  getProjectHeaderSurfaceStyle,
   PINNED_SECTION_HEADER_PADDING_LEFT,
   WORKTREE_SECTION_HEADER_PADDING_LEFT
 } from './indentation'
@@ -69,6 +70,7 @@ export function renderWorktreeSectionHeaderRow(
   const { headerDrag } = ctx
   const isRepoHeader = ctx.groupBy === 'repo' && row.repo !== undefined
   const isProjectGroupHeader = ctx.groupBy === 'repo' && row.projectGroup !== undefined
+  const isProjectHeader = isRepoHeader || isProjectGroupHeader
   const usesRootProjectDrag = Boolean(
     headerDrag.rootProjectHeaderKeys && (row.projectGroupDepth ?? 0) === 0
   )
@@ -230,8 +232,12 @@ export function renderWorktreeSectionHeaderRow(
           data-workspace-status-drop-target={headerWorkspaceStatus ? '' : undefined}
           data-workspace-status={headerWorkspaceStatus ?? undefined}
           data-workspace-pin-drop-target={isPinnedHeader ? '' : undefined}
+          data-worktree-card-v2={isProjectHeader ? '' : undefined}
           className={cn(
-            'group relative flex h-7 w-full items-center gap-1.5 pr-2 text-left transition-all',
+            'group relative flex h-7 items-center gap-1.5 pr-2 text-left transition-all',
+            isProjectHeader
+              ? 'rounded-lg border border-transparent worktree-sidebar-card-hover focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-worktree-sidebar-ring'
+              : 'w-full',
             (isDraggableRepoHeader || isDraggableProjectGroupHeader) && 'select-none',
             canToggle &&
               !(isDraggableRepoHeader || isDraggableProjectGroupHeader) &&
@@ -248,13 +254,12 @@ export function renderWorktreeSectionHeaderRow(
               'rounded-md bg-worktree-sidebar-accent ring-1 ring-worktree-sidebar-ring/40',
             row.repo && 'overflow-hidden'
           )}
-          style={{
+          style={
             // Why: non-project headers like "All" are flat-list labels; don't reserve project hierarchy indent.
-            paddingLeft:
-              isRepoHeader || isProjectGroupHeader
-                ? getProjectGroupHeaderPaddingLeft(row.projectGroupDepth ?? 0)
-                : sectionPaddingLeft
-          }}
+            isProjectHeader
+              ? getProjectHeaderSurfaceStyle(row.projectGroupDepth ?? 0)
+              : { paddingLeft: sectionPaddingLeft }
+          }
           onDragOver={
             isPinnedHeader
               ? ctx.onWorkspacePinDragOver
@@ -312,14 +317,18 @@ export function renderWorktreeSectionHeaderRow(
                 'cursor-grab active:cursor-grabbing'
             )}
           >
-            {isPinnedHeader || row.repo ? null : (
+            {isPinnedHeader ? null : (
               <div
                 className={cn(
                   'flex size-4 shrink-0 items-center justify-center rounded-[4px]',
-                  headerVisual.tone
+                  row.repo ? 'text-muted-foreground' : headerVisual.tone
                 )}
               >
-                <headerVisual.icon className="size-3" />
+                {row.repo ? (
+                  <Folder className="size-3.5" aria-hidden="true" />
+                ) : (
+                  <headerVisual.icon className="size-3" />
+                )}
               </div>
             )}
 

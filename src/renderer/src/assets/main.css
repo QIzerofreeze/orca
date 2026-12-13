@@ -3236,6 +3236,25 @@ html.native-shell .app-layout {
   background: color-mix(in srgb, var(--worktree-sidebar-foreground) 5.5%, transparent);
 }
 
+/* Why: project header hover actions mask truncated titles; blend their backdrop with the hovered row surface. */
+@media (hover: hover) {
+  .worktree-sidebar-card-hover[data-worktree-card-v2]:hover > [data-repo-header-actions] {
+    background: color-mix(
+      in srgb,
+      var(--worktree-sidebar-foreground) 4.5%,
+      var(--worktree-sidebar)
+    );
+  }
+
+  .dark .worktree-sidebar-card-hover[data-worktree-card-v2]:hover > [data-repo-header-actions] {
+    background: color-mix(
+      in srgb,
+      var(--worktree-sidebar-foreground) 5.5%,
+      var(--worktree-sidebar)
+    );
+  }
+}
+
 [data-worktree-card-surface][data-worktree-card-v2][data-worktree-card-selected]:not(
     [data-worktree-card-active]
   ) {
